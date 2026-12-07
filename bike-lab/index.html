@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="te">
+<head><script>try{if(navigator.serviceWorker){navigator.serviceWorker.register=function(){return Promise.reject(new Error("plain"))};navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){if(r.scope.indexOf("/mechonic/")>=0)r.unregister()})})}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220"><link rel="icon" type="image/svg+xml" href="../icon.svg"><link rel="apple-touch-icon" href="../18-install-icon-0-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bike Lab"><title>Bike Lab — బైక్ ల్యాబ్ | SV MECHONIC PRO</title>
+<style>
+:root{
+  --bg:#0b1220; --card:#16213a; --card2:#1c2a4a; --line:#2b3a5e;
+  --txt:#eef3ff; --mut:#9fb0d0; --acc:#f97316; --acc2:#38bdf8;
+  --ok:#22c55e; --warn:#facc15; --bad:#ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:'Noto Sans Telugu','Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  line-height:1.55;font-size:16px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px 40px}
+header{
+  position:sticky;top:0;z-index:20;background:rgba(11,18,32,.96);
+  border-bottom:1px solid var(--line);padding:10px 12px;
+}
+.hrow{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{
+  width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--acc),#b45309);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#fff;
+}
+.htext{flex:1 1 auto;min-width:0}
+.htext .t1{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htext .t2{font-size:12px;color:var(--mut)}
+.langbtn{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--txt);
+  border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer;
+  font-family:inherit;
+}
+.langbtn:active{transform:scale(.97)}
+.safety{
+  margin:12px 0;border:1px solid #7a5a12;background:#2a2208;border-radius:12px;
+  padding:10px 12px;font-size:14px;color:#fde68a;display:flex;gap:8px;
+}
+.safety .ic{flex:0 0 auto}
+.tabs{display:flex;gap:8px;margin:4px 0 14px}
+.tab{
+  flex:1;border:1px solid var(--line);background:var(--card);color:var(--mut);
+  border-radius:12px;padding:11px 4px;font-size:14px;font-weight:700;cursor:pointer;
+  text-align:center;font-family:inherit;
+}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}
+section.on{display:block}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px;margin-bottom:12px;
+}
+.viewbox{
+  position:relative;background:#0e1730;border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;margin-bottom:10px;
+}
+#gl{display:block;width:100%;height:340px;touch-action:none}
+.strokebar{
+  position:absolute;left:0;right:0;top:0;padding:8px 12px;
+  display:flex;align-items:center;gap:8px;pointer-events:none;
+  background:linear-gradient(rgba(10,15,30,.85),transparent);
+}
+.strokename{font-size:17px;font-weight:800}
+.strokepill{
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:#0b1220;
+}
+.st0{background:#38bdf8}.st1{background:#facc15}.st2{background:#f97316}.st3{background:#a3a3a3}
+.controls{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.pbtn{
+  border:none;background:var(--acc);color:#fff;border-radius:12px;
+  padding:11px 20px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.pbtn:active{transform:scale(.97)}
+.spd{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.spd input{flex:1;accent-color:var(--acc)}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin-bottom:10px}
+.caption{font-size:13px;color:var(--mut);background:var(--card);border:1px dashed var(--line);
+  border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.sgrid{grid-template-columns:1fr}}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.scard h4{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.scard p{font-size:13px;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+h2.sec{font-size:18px;margin:4px 0 10px}
+.part{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  margin-bottom:10px;overflow:hidden;
+}
+.part>button{
+  width:100%;display:flex;align-items:center;gap:10px;background:none;border:none;
+  color:var(--txt);padding:13px 14px;cursor:pointer;font-family:inherit;text-align:left;
+}
+.pnum{
+  width:30px;height:30px;border-radius:9px;background:var(--card2);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--acc2);
+}
+.part .nm{flex:1;min-width:0}
+.part .nm .a{font-size:16px;font-weight:800}
+.part .nm .b{font-size:12px;color:var(--mut)}
+.part .arw{color:var(--mut);font-size:18px;transition:transform .15s}
+.part.open .arw{transform:rotate(90deg)}
+.pbody{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.part.open .pbody{display:block}
+.pbody h5{font-size:13px;color:var(--acc2);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+.pbody p,.pbody li{font-size:14px}
+.pbody ul{padding-left:20px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.prob{
+  width:100%;display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 14px;
+  font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;
+}
+.prob .em{flex:0 0 auto;font-size:19px}
+.prob.on{border-color:var(--acc);background:#2a1a08}
+.pdetail{display:none;margin-top:12px}
+.pdetail.on{display:block}
+.pdetail h3{font-size:17px;margin-bottom:8px}
+.pdetail h5{font-size:13px;color:var(--acc2);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+.pdetail ol,.pdetail ul{padding-left:22px;font-size:14px}
+.pdetail li{margin-bottom:4px}
+.ws{
+  margin-top:10px;border-left:3px solid var(--bad);background:#2a1212;
+  border-radius:8px;padding:9px 12px;font-size:14px;
+}
+.safe2{
+  margin-top:10px;border-left:3px solid var(--warn);background:#2a2208;
+  border-radius:8px;padding:9px 12px;font-size:14px;color:#fde68a;
+}
+.mini{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0e1730}
+.minigl{display:block;width:100%;height:210px;touch-action:none}
+.minicap{font-size:12.5px;color:var(--mut);padding:8px 10px;border-top:1px solid var(--line)}
+.vbtn{margin:0 0 10px;border:1px solid var(--acc2);background:transparent;color:var(--acc2);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.vbtn.on{background:var(--acc2);color:#0b1220}
+.locmap{position:relative;margin:0 -14px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0e1730;overflow:hidden}
+.locmap .bikeimg{display:block;width:100%;height:auto}
+.locdot{position:absolute;width:20px;height:20px;border-radius:50%;background:#ef4444;border:3px solid #fff;box-shadow:0 0 0 2px #ef4444,0 2px 8px rgba(0,0,0,.6);transform:translate(-50%,-50%);animation:dotpulse 1.2s ease-in-out infinite;z-index:2}
+@keyframes dotpulse{0%,100%{box-shadow:0 0 0 3px rgba(239,68,68,.45)}50%{box-shadow:0 0 0 10px rgba(239,68,68,.05)}}
+.loclab{position:absolute;z-index:3;background:rgba(10,16,32,.92);border:2px solid var(--acc);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:900;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px #000;white-space:nowrap;transform:translate(-50%,-150%)}
+.partimg{display:block;width:100%;border-radius:10px;margin-bottom:10px;max-height:220px;object-fit:cover;border:1px solid var(--line)}
+.fsanim{object-fit:contain;max-height:300px;background:#fff}
+@keyframes warnblink{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 16px 3px rgba(250,204,21,.5)}}
+@keyframes wsblink{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}50%{box-shadow:0 0 16px 3px rgba(239,68,68,.55)}}
+.safe2{animation:warnblink 1.6s ease-in-out infinite}
+.ws{animation:wsblink 1.6s ease-in-out infinite}
+.safety{animation:warnblink 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.safe2,.ws,.safety{animation:none}}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--mut)}
+footer .f1{margin-bottom:6px}
+.gl-fallback{padding:30px 16px;text-align:center;font-size:14px;color:var(--mut)}
+.livewrap{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0e1730}
+.livewrap canvas{display:block;width:100%;height:auto}
+.brakebtn{display:block;width:100%;margin:10px 0 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#7f1d1d;color:#fff;font-weight:900;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}
+.brakebtn.on{background:#ef4444;animation:blinkbg .5s steps(2,start) infinite}
+@keyframes blinkbg{to{visibility:visible;background:#991b1b}}
+.livelegend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.livelegend .chip{font-size:11.5px;font-weight:700;background:rgba(249,115,22,.12);border:1px solid var(--acc);border-radius:999px;padding:4px 9px}
+.enginset{position:absolute;right:6px;bottom:6px;width:25%;border:2px solid var(--acc);border-radius:10px;overflow:hidden;background:#fff;z-index:2}
+.enginset img{display:block;width:100%;height:auto}
+.enginset .tag{position:absolute;left:0;top:0;background:rgba(10,16,32,.92);color:#fff;font-size:9.5px;font-weight:800;padding:2px 6px;border-bottom-right-radius:8px}
+.livewrap{margin:0 -14px;border-radius:0;border-left:0;border-right:0}
+.livescroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.zoombtn{display:block;width:100%;margin:8px 0 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:#17233f;color:#fff;font-weight:800;font-size:14px}
+.enginbox{position:relative;margin:12px auto 0;max-width:260px;border:2px solid var(--acc);border-radius:12px;overflow:hidden;background:#fff}
+.enginbox img{display:block;width:100%;height:auto}
+.enginbox .tag{position:absolute;left:0;top:0;background:rgba(10,16,32,.92);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-bottom-right-radius:8px}
+.cutbox{position:relative;background:#fff;border-radius:14px;border:1px solid var(--line);padding:46px 0 10px;overflow:hidden}
+.cutbox canvas{display:block;margin:0 auto;width:min(86%,300px);height:auto}
+.cutbar{position:absolute;left:8px;top:8px;right:8px;display:flex;align-items:center;gap:8px;background:rgba(10,16,32,.92);color:#fff;border-radius:999px;padding:5px 12px;z-index:2}
+.vecbox{background:linear-gradient(#0e1730,#0a1124);padding:50px 0 8px}.vecbox canvas{width:min(100%,400px)}
+.asmmode{display:flex;gap:8px;margin:6px 0 10px}.asmm{flex:1;padding:10px;border:1px solid var(--line);border-radius:12px;background:#17233f;color:#fff;font-weight:800;font-size:14px}.asmm.on{background:var(--acc);color:#fff}.asmm:disabled{opacity:.45}
+.asmwrap canvas{display:block;width:100%;height:auto}
+.asmstep{display:flex;align-items:center;gap:10px;margin:10px 0 6px}.asmnum{background:var(--acc);color:#fff;font-weight:900;border-radius:999px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;padding:0 8px}.asmname{font-size:17px;font-weight:900}
+.asmctl{display:flex;gap:10px}.asmctl .pbtn{flex:1;min-height:46px;font-size:20px}
+.asmdots{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.asmdots i{width:14px;height:14px;border-radius:50%;background:#2a3858;display:block}.asmdots i.on{background:var(--acc)}.asmdots i.done{background:#22c55e}
+.asmphoto{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:center}.asmphoto img,.asmphoto canvas{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}.asmphoto .hint{background:#0e1730;color:#cbd5e1;padding:8px;margin:0}
+.shortbtn{display:block;width:100%;margin:8px 0 0;padding:13px;border:1px solid var(--acc);border-radius:12px;background:#2b1a07;color:#fff;font-weight:900;font-size:15px}
+.sndnote{margin:8px 0 0;min-height:22px;font-size:13px;font-weight:800;color:#fbbf24;text-align:center}
+.htext .t1{font-size:19px;font-weight:900;letter-spacing:.06em;text-transform:none;background:linear-gradient(180deg,#fff 0%,#9fd8ff 40%,#3b82f6 62%,#c7d2fe 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #1e3a8a) drop-shadow(0 2px 0 #172554) drop-shadow(0 3px 0 #0b1220) drop-shadow(0 0 7px rgba(56,189,248,.75));transform:perspective(300px) rotateX(14deg);transform-origin:left bottom}
+.htext .t2{letter-spacing:.28em;color:#7dd3fc;text-shadow:0 0 6px rgba(56,189,248,.8);font-weight:700}
+.brand{box-shadow:0 0 0 1px #38bdf8,0 0 12px rgba(56,189,248,.6),0 4px 0 #7c2d12;transform:perspective(200px) rotateY(-12deg)}
+header{border-bottom:1px solid #38bdf8;box-shadow:0 2px 14px rgba(56,189,248,.35)}
+
+/* v16: 3D headings, tabs, buttons in varied colours */
+.tab[data-tab="live"]{background:linear-gradient(180deg,#38bdf8 0%,#0369a1 100%)!important;border:1px solid #38bdf8!important;color:#fff!important;text-shadow:0 1px 0 #0c4a6e,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #0c4a6e,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="live"].on{transform:translateY(3px);box-shadow:0 1px 0 #0c4a6e,0 0 14px #38bdf8,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-live h2.sec,#live-title{color:#38bdf8;text-shadow:0 1px 0 #0369a1,0 2px 0 #0369a1,0 3px 0 #0c4a6e,0 4px 5px rgba(0,0,0,.65),0 0 12px #38bdf866;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+.tab[data-tab="engine"]{background:linear-gradient(180deg,#a78bfa 0%,#6d28d9 100%)!important;border:1px solid #a78bfa!important;color:#fff!important;text-shadow:0 1px 0 #3b0764,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #3b0764,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="engine"].on{transform:translateY(3px);box-shadow:0 1px 0 #3b0764,0 0 14px #a78bfa,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-engine h2.sec,#engine-title{color:#a78bfa;text-shadow:0 1px 0 #6d28d9,0 2px 0 #6d28d9,0 3px 0 #3b0764,0 4px 5px rgba(0,0,0,.65),0 0 12px #a78bfa66;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+.tab[data-tab="asm"]{background:linear-gradient(180deg,#fb923c 0%,#c2410c 100%)!important;border:1px solid #fb923c!important;color:#fff!important;text-shadow:0 1px 0 #7c2d12,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #7c2d12,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="asm"].on{transform:translateY(3px);box-shadow:0 1px 0 #7c2d12,0 0 14px #fb923c,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-asm h2.sec,#asm-title{color:#fb923c;text-shadow:0 1px 0 #c2410c,0 2px 0 #c2410c,0 3px 0 #7c2d12,0 4px 5px rgba(0,0,0,.65),0 0 12px #fb923c66;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+.tab[data-tab="fullbike"]{background:linear-gradient(180deg,#4ade80 0%,#15803d 100%)!important;border:1px solid #4ade80!important;color:#fff!important;text-shadow:0 1px 0 #14532d,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #14532d,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="fullbike"].on{transform:translateY(3px);box-shadow:0 1px 0 #14532d,0 0 14px #4ade80,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-fullbike h2.sec,#fullbike-title{color:#4ade80;text-shadow:0 1px 0 #15803d,0 2px 0 #15803d,0 3px 0 #14532d,0 4px 5px rgba(0,0,0,.65),0 0 12px #4ade8066;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+.tab[data-tab="fullcar"]{background:linear-gradient(180deg,#f472b6 0%,#be185d 100%)!important;border:1px solid #f472b6!important;color:#fff!important;text-shadow:0 1px 0 #831843,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #831843,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="fullcar"].on{transform:translateY(3px);box-shadow:0 1px 0 #831843,0 0 14px #f472b6,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-fullcar h2.sec,#fullcar-title{color:#f472b6;text-shadow:0 1px 0 #be185d,0 2px 0 #be185d,0 3px 0 #831843,0 4px 5px rgba(0,0,0,.65),0 0 12px #f472b666;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+.tab[data-tab="real3d"]{background:linear-gradient(180deg,#2dd4bf 0%,#0f766e 100%)!important;border:1px solid #2dd4bf!important;color:#fff!important;text-shadow:0 1px 0 #134e4a,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #134e4a,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="real3d"].on{transform:translateY(3px);box-shadow:0 1px 0 #134e4a,0 0 14px #2dd4bf,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-real3d h2.sec,#real3d-title{color:#2dd4bf;text-shadow:0 1px 0 #0f766e,0 2px 0 #0f766e,0 3px 0 #134e4a,0 4px 5px rgba(0,0,0,.65),0 0 12px #2dd4bf66;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+.tab[data-tab="parts"]{background:linear-gradient(180deg,#facc15 0%,#a16207 100%)!important;border:1px solid #facc15!important;color:#fff!important;text-shadow:0 1px 0 #713f12,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #713f12,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="parts"].on{transform:translateY(3px);box-shadow:0 1px 0 #713f12,0 0 14px #facc15,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-parts h2.sec,#parts-title{color:#facc15;text-shadow:0 1px 0 #a16207,0 2px 0 #a16207,0 3px 0 #713f12,0 4px 5px rgba(0,0,0,.65),0 0 12px #facc1566;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+.tab[data-tab="problems"]{background:linear-gradient(180deg,#f87171 0%,#b91c1c 100%)!important;border:1px solid #f87171!important;color:#fff!important;text-shadow:0 1px 0 #7f1d1d,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #7f1d1d,0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .08s}
+.tab[data-tab="problems"].on{transform:translateY(3px);box-shadow:0 1px 0 #7f1d1d,0 0 14px #f87171,inset 0 2px 6px rgba(0,0,0,.35)}
+#sec-problems h2.sec,#problems-title{color:#f87171;text-shadow:0 1px 0 #b91c1c,0 2px 0 #b91c1c,0 3px 0 #7f1d1d,0 4px 5px rgba(0,0,0,.65),0 0 12px #f8717166;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+h2.sec{letter-spacing:.015em;font-weight:900}
+#sec-engine h2.sec,#sim-title,#cut-title,#real-title{color:#a78bfa;text-shadow:0 1px 0 #6d28d9,0 2px 0 #6d28d9,0 3px 0 #3b0764,0 4px 5px rgba(0,0,0,.65),0 0 12px #a78bfa66;transform:perspective(420px) rotateX(9deg);transform-origin:left bottom}
+#cut-title{color:#fbbf24;text-shadow:0 1px 0 #b45309,0 2px 0 #b45309,0 3px 0 #78350f,0 4px 5px rgba(0,0,0,.65),0 0 12px #fbbf2466}
+#real-title{color:#34d399;text-shadow:0 1px 0 #047857,0 2px 0 #047857,0 3px 0 #064e3b,0 4px 5px rgba(0,0,0,.65),0 0 12px #34d39966}
+.scard:nth-child(6n+1) h4,.pdetail h3{color:#7dd3fc;text-shadow:0 1px 0 #0369a1,0 2px 0 #0c4a6e,0 3px 4px rgba(0,0,0,.6)}
+.scard:nth-child(6n+2) h4{color:#fdba74;text-shadow:0 1px 0 #c2410c,0 2px 0 #7c2d12,0 3px 4px rgba(0,0,0,.6)}
+.scard:nth-child(6n+3) h4{color:#86efac;text-shadow:0 1px 0 #15803d,0 2px 0 #14532d,0 3px 4px rgba(0,0,0,.6)}
+.scard:nth-child(6n+4) h4{color:#f9a8d4;text-shadow:0 1px 0 #be185d,0 2px 0 #831843,0 3px 4px rgba(0,0,0,.6)}
+.scard:nth-child(6n+5) h4{color:#c4b5fd;text-shadow:0 1px 0 #6d28d9,0 2px 0 #3b0764,0 3px 4px rgba(0,0,0,.6)}
+.scard:nth-child(6n) h4{color:#fde047;text-shadow:0 1px 0 #a16207,0 2px 0 #713f12,0 3px 4px rgba(0,0,0,.6)}
+.r3m h4{color:#5eead4;text-shadow:0 1px 0 #0f766e,0 2px 3px rgba(0,0,0,.6)}
+button.zoombtn{background:linear-gradient(180deg,#38bdf8,#0369a1)!important;border-color:#38bdf8!important;color:#fff!important;text-shadow:0 1px 0 #0c4a6e,0 2px 3px rgba(0,0,0,.45);box-shadow:0 4px 0 #0c4a6e,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+button.zoombtn:active{transform:translateY(3px);box-shadow:0 1px 0 #0c4a6e}
+button.shortbtn{background:linear-gradient(180deg,#fb923c,#c2410c)!important;border-color:#fb923c!important;color:#fff!important;text-shadow:0 1px 0 #7c2d12,0 2px 3px rgba(0,0,0,.45);box-shadow:0 4px 0 #7c2d12,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+button.shortbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #7c2d12}
+button.brakebtn{background:linear-gradient(180deg,#f87171,#b91c1c)!important;border-color:#f87171!important;color:#fff!important;text-shadow:0 1px 0 #7f1d1d,0 2px 3px rgba(0,0,0,.45);box-shadow:0 4px 0 #7f1d1d,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+button.brakebtn:active{transform:translateY(3px);box-shadow:0 1px 0 #7f1d1d}
+button.asmm{background:linear-gradient(180deg,#4ade80,#15803d)!important;border-color:#4ade80!important;color:#fff!important;text-shadow:0 1px 0 #14532d,0 2px 3px rgba(0,0,0,.45);box-shadow:0 4px 0 #14532d,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+button.asmm:active{transform:translateY(3px);box-shadow:0 1px 0 #14532d}
+button.pbtn{background:linear-gradient(180deg,#a78bfa,#6d28d9)!important;border-color:#a78bfa!important;color:#fff!important;text-shadow:0 1px 0 #3b0764,0 2px 3px rgba(0,0,0,.45);box-shadow:0 4px 0 #3b0764,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+button.pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #3b0764}
+button.langbtn{background:linear-gradient(180deg,#94a3b8,#475569)!important;border-color:#94a3b8!important;color:#fff!important;text-shadow:0 1px 0 #1e293b,0 2px 3px rgba(0,0,0,.45);box-shadow:0 4px 0 #1e293b,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+button.langbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #1e293b}
+.r3b button{background:linear-gradient(180deg,#2dd4bf,#0f766e)!important;border-color:#2dd4bf!important;color:#fff!important;text-shadow:0 1px 0 #134e4a;box-shadow:0 4px 0 #134e4a,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.r3b button.pri{background:linear-gradient(180deg,#fb923c,#c2410c)!important;border-color:#fb923c!important;box-shadow:0 4px 0 #7c2d12,0 6px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.r3b button:active{transform:translateY(3px)}
+#asm-to-3d{background:linear-gradient(180deg,#4ade80,#15803d)!important;border-color:#4ade80!important;text-shadow:0 1px 0 #14532d;box-shadow:0 4px 0 #14532d,0 6px 10px rgba(0,0,0,.4)!important}
+
+/* v17: raised 3D cards, rows, titles */
+.part,.prob,.card{box-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.prob:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.pnum{font-weight:900;color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.part:nth-child(6n+1){border-color:#0369a1;background:linear-gradient(180deg,#14203a,#101a30);box-shadow:0 4px 0 #0c4a6e,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #38bdf833}
+.part:nth-child(6n+1) .nm .a{color:#38bdf8;text-shadow:0 1px 0 #0369a1,0 2px 0 #0c4a6e,0 3px 4px rgba(0,0,0,.6);letter-spacing:.01em}
+.part:nth-child(6n+1) .pnum{background:linear-gradient(180deg,#38bdf8,#0369a1);box-shadow:0 2px 0 #0c4a6e}
+.part:nth-child(6n+1) .pbody h5{color:#38bdf8;text-shadow:0 1px 0 #0c4a6e}
+.prob:nth-child(6n+1){border-color:#0369a1;box-shadow:0 4px 0 #0c4a6e,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #38bdf833;color:#38bdf8;text-shadow:0 1px 0 #0c4a6e,0 2px 3px rgba(0,0,0,.5)}
+.prob:nth-child(6n+1):active{box-shadow:0 1px 0 #0c4a6e}
+.part:nth-child(6n+2){border-color:#c2410c;background:linear-gradient(180deg,#14203a,#101a30);box-shadow:0 4px 0 #7c2d12,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #fb923c33}
+.part:nth-child(6n+2) .nm .a{color:#fb923c;text-shadow:0 1px 0 #c2410c,0 2px 0 #7c2d12,0 3px 4px rgba(0,0,0,.6);letter-spacing:.01em}
+.part:nth-child(6n+2) .pnum{background:linear-gradient(180deg,#fb923c,#c2410c);box-shadow:0 2px 0 #7c2d12}
+.part:nth-child(6n+2) .pbody h5{color:#fb923c;text-shadow:0 1px 0 #7c2d12}
+.prob:nth-child(6n+2){border-color:#c2410c;box-shadow:0 4px 0 #7c2d12,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #fb923c33;color:#fb923c;text-shadow:0 1px 0 #7c2d12,0 2px 3px rgba(0,0,0,.5)}
+.prob:nth-child(6n+2):active{box-shadow:0 1px 0 #7c2d12}
+.part:nth-child(6n+3){border-color:#15803d;background:linear-gradient(180deg,#14203a,#101a30);box-shadow:0 4px 0 #14532d,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #4ade8033}
+.part:nth-child(6n+3) .nm .a{color:#4ade80;text-shadow:0 1px 0 #15803d,0 2px 0 #14532d,0 3px 4px rgba(0,0,0,.6);letter-spacing:.01em}
+.part:nth-child(6n+3) .pnum{background:linear-gradient(180deg,#4ade80,#15803d);box-shadow:0 2px 0 #14532d}
+.part:nth-child(6n+3) .pbody h5{color:#4ade80;text-shadow:0 1px 0 #14532d}
+.prob:nth-child(6n+3){border-color:#15803d;box-shadow:0 4px 0 #14532d,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #4ade8033;color:#4ade80;text-shadow:0 1px 0 #14532d,0 2px 3px rgba(0,0,0,.5)}
+.prob:nth-child(6n+3):active{box-shadow:0 1px 0 #14532d}
+.part:nth-child(6n+4){border-color:#be185d;background:linear-gradient(180deg,#14203a,#101a30);box-shadow:0 4px 0 #831843,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #f472b633}
+.part:nth-child(6n+4) .nm .a{color:#f472b6;text-shadow:0 1px 0 #be185d,0 2px 0 #831843,0 3px 4px rgba(0,0,0,.6);letter-spacing:.01em}
+.part:nth-child(6n+4) .pnum{background:linear-gradient(180deg,#f472b6,#be185d);box-shadow:0 2px 0 #831843}
+.part:nth-child(6n+4) .pbody h5{color:#f472b6;text-shadow:0 1px 0 #831843}
+.prob:nth-child(6n+4){border-color:#be185d;box-shadow:0 4px 0 #831843,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #f472b633;color:#f472b6;text-shadow:0 1px 0 #831843,0 2px 3px rgba(0,0,0,.5)}
+.prob:nth-child(6n+4):active{box-shadow:0 1px 0 #831843}
+.part:nth-child(6n+5){border-color:#6d28d9;background:linear-gradient(180deg,#14203a,#101a30);box-shadow:0 4px 0 #3b0764,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #a78bfa33}
+.part:nth-child(6n+5) .nm .a{color:#a78bfa;text-shadow:0 1px 0 #6d28d9,0 2px 0 #3b0764,0 3px 4px rgba(0,0,0,.6);letter-spacing:.01em}
+.part:nth-child(6n+5) .pnum{background:linear-gradient(180deg,#a78bfa,#6d28d9);box-shadow:0 2px 0 #3b0764}
+.part:nth-child(6n+5) .pbody h5{color:#a78bfa;text-shadow:0 1px 0 #3b0764}
+.prob:nth-child(6n+5){border-color:#6d28d9;box-shadow:0 4px 0 #3b0764,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #a78bfa33;color:#a78bfa;text-shadow:0 1px 0 #3b0764,0 2px 3px rgba(0,0,0,.5)}
+.prob:nth-child(6n+5):active{box-shadow:0 1px 0 #3b0764}
+.part:nth-child(6n){border-color:#a16207;background:linear-gradient(180deg,#14203a,#101a30);box-shadow:0 4px 0 #713f12,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #facc1533}
+.part:nth-child(6n) .nm .a{color:#facc15;text-shadow:0 1px 0 #a16207,0 2px 0 #713f12,0 3px 4px rgba(0,0,0,.6);letter-spacing:.01em}
+.part:nth-child(6n) .pnum{background:linear-gradient(180deg,#facc15,#a16207);box-shadow:0 2px 0 #713f12}
+.part:nth-child(6n) .pbody h5{color:#facc15;text-shadow:0 1px 0 #713f12}
+.prob:nth-child(6n){border-color:#a16207;box-shadow:0 4px 0 #713f12,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 #facc1533;color:#facc15;text-shadow:0 1px 0 #713f12,0 2px 3px rgba(0,0,0,.5)}
+.prob:nth-child(6n):active{box-shadow:0 1px 0 #713f12}
+.pdetail h5{color:#fbbf24;text-shadow:0 1px 0 #78350f,0 2px 3px rgba(0,0,0,.5)}
+.asmname,.strokename{text-shadow:0 1px 0 #7c2d12,0 2px 0 #431407,0 3px 4px rgba(0,0,0,.6)}
+.asmnum{box-shadow:0 3px 0 #7c2d12;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.safety,.caption{text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+/* v18: floating 3D part icons */
+.ficon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;perspective:200px;margin-right:2px}
+.ficon img,.ficon svg{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.75);background:#1e293b;box-shadow:0 3px 0 rgba(0,0,0,.5),0 0 10px rgba(125,211,252,.55);animation:fbob 3.2s ease-in-out infinite;transform-style:preserve-3d}
+.ficon svg{border-radius:12px;padding:3px}
+.ficon:after{content:"";position:absolute;left:9px;right:9px;bottom:-4px;height:6px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(2px);animation:fsh 3.2s ease-in-out infinite}
+.part:nth-child(2n) .ficon img,.part:nth-child(2n) .ficon svg,.part:nth-child(2n) .ficon:after{animation-delay:-1.1s}
+.part:nth-child(3n) .ficon img,.part:nth-child(3n) .ficon svg,.part:nth-child(3n) .ficon:after{animation-delay:-2.1s}
+.prob .em{display:inline-block;animation:fbob 3s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(125,211,252,.6));text-shadow:none}
+.prob:nth-child(2n) .em{animation-delay:-1.2s}.prob:nth-child(3n) .em{animation-delay:-2s}
+@keyframes fbob{0%,100%{transform:translateY(0) rotateY(-16deg)}50%{transform:translateY(-6px) rotateY(16deg)}}
+@keyframes fsh{0%,100%{transform:scaleX(1);opacity:.6}50%{transform:scaleX(.7);opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ficon img,.ficon svg,.ficon:after,.prob .em{animation:none}}
+
+/* v19 install button */
+#install-box{margin:10px 0}
+#install-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid #a78bfa;background:linear-gradient(180deg,#a78bfa,#6d28d9);color:#fff;font-weight:900;font-size:16px;text-align:left;cursor:pointer;font-family:inherit;text-shadow:0 1px 0 #3b0764,0 2px 3px rgba(0,0,0,.5);box-shadow:0 4px 0 #3b0764,0 8px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+#install-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3b0764}
+#install-btn .ig{font-size:26px;line-height:1}#install-btn small{display:block;font-size:12px;font-weight:700;opacity:.9}
+#install-help{margin-top:8px;font-size:13px;color:#e9d5ff;background:#1e1b3a;border:1px solid #6d28d9;border-radius:10px;padding:9px 12px;display:none;line-height:1.5}
+#install-credit{font-size:11.5px;color:var(--mut);margin-top:6px}
+
+/* v20 round install */
+#install-box{margin:4px 0 0}
+#install-btn{position:fixed;right:14px;bottom:18px;z-index:60;width:54px;height:54px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:0;border:2px solid #ddd6fe;background:radial-gradient(circle at 32% 28%,#c4b5fd,#7c3aed 55%,#4c1d95);box-shadow:0 5px 0 #2e1065,0 10px 16px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.5);animation:ibob 3s ease-in-out infinite}
+#install-btn .ig{font-size:26px;text-shadow:0 2px 0 #2e1065,0 0 8px rgba(255,255,255,.6)}
+#install-btn .it{display:none}
+#install-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #2e1065}
+#install-help{position:fixed;right:14px;bottom:84px;z-index:60;max-width:250px;margin:0;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+@keyframes ibob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#install-btn{animation:none}}
+</style>
+<style id="theme-lab">
+/* Bike & Car 3D Lab theme: deep ocean teal + neon cyan. Accent changes per tab. */
+:root{--bg:#031a21;--card:#0a2b35;--card2:#0e3b49;--line:#1f7a8c;--mut:#9fd6e0;--acc:#22d3ee}
+body{background:linear-gradient(180deg,#0d2228,#09161b) fixed!important}
+header{background:linear-gradient(90deg,#04323d,#062a4a)!important;border-bottom:3px solid var(--acc)!important;box-shadow:none}
+body[data-tab=live]{--acc:#38bdf8}body[data-tab=engine]{--acc:#a78bfa}body[data-tab=asm]{--acc:#fb923c}body[data-tab=parts]{--acc:#facc15}body[data-tab=fullbike]{--acc:#4ade80}body[data-tab=fullcar]{--acc:#f472b6}body[data-tab=real3d]{--acc:#2dd4bf}body[data-tab=problems]{--acc:#f87171}
+section h2,section h3,.sec-title{color:var(--acc)!important;text-shadow:none}
+.htext .t2{color:var(--acc)!important}
+</style>
+<script>(function(){function set(t){document.body.dataset.tab=t||'live'}document.addEventListener('DOMContentLoaded',function(){set('live');document.querySelectorAll('.tab').forEach(function(x){x.addEventListener('click',function(){set(x.dataset.tab)})})});if(document.body)set('live')})();</script>
+<style id="book3d">.bk3 .pg{backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:6.6px!important;padding:7px 6px!important;color:#243447!important;line-height:1.35!important}.bk3 .pg em{display:block;font-style:normal;font-weight:900;font-size:8px;margin-bottom:3px}.bk3 .pg p{margin:0 0 4px;font-weight:600}#dual{margin-right:0!important;display:grid!important;grid-template-columns:1fr 112px;gap:8px 10px!important}#dual a.m{grid-column:1;grid-row:1;flex-direction:row!important;min-height:68px!important;gap:8px}#dual a.b{grid-column:1;grid-row:2;flex-direction:row!important;min-height:68px!important;gap:8px}#dual a .hi{width:28px!important;height:28px!important}#dual a b{font-size:13px!important}#dual a small{font-size:10px!important}#dual a.bk{grid-column:2;grid-row:1/3;flex-direction:column;min-height:0!important;background:#0e2a33!important;border:1px solid #1f7a8c!important;box-shadow:none!important;animation:none!important;padding:6px!important}#dual a.bk:after{display:none}#dual a.bk .bk3{transform:scale(1.05);margin-left:12px}#dual a.bk>small{display:none}.install-gap{height:0}#install-btn{top:5px!important;right:100px!important;width:52px!important;height:52px!important}#install-btn .ig{font-size:19px!important}#install-btn .it:after{font-size:7.5px!important}.bkfab{position:relative!important;right:auto!important;bottom:auto!important;flex:none;width:46px!important;height:54px!important;margin:0 2px;z-index:2}.bkfab .bk3{transform:scale(.38)!important;transform-origin:0 0;margin-left:2px!important}.bkfab span{display:none!important}.bkw{display:flex;align-items:center;gap:16px;width:100%;margin:12px 0;padding:14px;border:1px solid #4a403a;border-left:4px solid #4ade80;border-radius:18px;background:#241f1e;color:#fff;text-align:left;cursor:pointer;font-family:inherit}
+.bkw .bk-t b{display:block;font-size:17px;font-weight:900;color:#f5d68a}.bkw .bk-t small{display:block;font-size:12.5px;margin-top:4px;color:#e8d9c8;font-weight:600}
+.bk3{position:relative;width:96px;height:124px;flex:none;perspective:700px;transform-style:preserve-3d}
+.bk3 .bkb{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(6deg);animation:bkSway 6s ease-in-out infinite}
+.bk3 .bkc,.bk3 .bkbk,.bk3 .pg{position:absolute;top:0;left:0;width:90px;height:120px;border-radius:2px 6px 6px 2px}
+.bk3 .bkbk{background:#0b2a5a;transform:translateZ(-9px);box-shadow:8px 10px 14px #0009}
+.bk3 .pg{background:linear-gradient(90deg,#d9cdb2,#fffaf0 12%,#fff);transform-origin:left center;transform:translateZ(-4px);border:1px solid #cfc3a6;font-size:6px;color:#456;padding:8px 6px;overflow:hidden;line-height:1.5;box-sizing:border-box}
+.bk3 .pg i{display:block;height:2px;background:#9fb0c8;margin:5px 0;border-radius:1px}.bk3 .pg i:nth-child(3n){width:70%}
+.bk3 .p1{animation:bkFlip 6s ease-in-out infinite}.bk3 .p2{animation:bkFlip 6s ease-in-out -1.5s infinite}.bk3 .p3{animation:bkFlip 6s ease-in-out -3s infinite}
+.bk3 .bkc{transform:translateZ(5px);background:linear-gradient(135deg,#1d4fa8,#0b2a5a);border-left:6px solid #081c3d;color:#fff;text-align:center;padding:10px 4px;box-sizing:border-box;box-shadow:inset 0 0 0 3px #f6e9c5aa;transform-origin:left center;animation:bkCover 6s ease-in-out infinite}
+.bk3 .bkc b{display:block;font-size:11px;font-weight:900;line-height:1.2;color:#f6e9c5;letter-spacing:.4px}.bk3 .bkc b em{font-style:normal;color:#ffd23f;font-size:16px}.bk3 .bkc small{display:block;font-size:6.5px;margin-top:6px;color:#dbe7ff;line-height:1.3}.bk3 .bkc u{display:block;width:34px;height:34px;margin:8px auto 4px;border-radius:50%;border:2px solid #ffd23f;text-decoration:none;font-size:18px;line-height:30px;color:#ffd23f}
+@keyframes bkFlip{0%,8%{transform:translateZ(-4px) rotateY(0)}45%,100%{transform:translateZ(-4px) rotateY(-150deg)}}
+@keyframes bkCover{0%,40%{transform:translateZ(5px) rotateY(0)}55%,85%{transform:translateZ(5px) rotateY(-70deg)}100%{transform:translateZ(5px) rotateY(0)}}
+@keyframes bkSway{50%{transform:rotateY(-14deg) rotateX(3deg) translateY(-4px)}}
+.bkfab{position:fixed;right:10px;bottom:78px;z-index:120;width:62px;height:70px;border:0;background:none;padding:0;cursor:pointer;text-decoration:none;display:block}
+.bkfab .bk3{transform:scale(.55);transform-origin:0 0}.bkfab span{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:9px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}
+@media(prefers-reduced-motion:reduce){.bk3 *{animation:none!important}}
+.bkfab{bottom:14px;right:12px}</style></head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">SM</div>
+    <div class="htext">
+      <div class="t1" id="h-title">బైక్ ల్యాబ్</div>
+      <div class="t2" id="h-sub">SV MECHONIC PRO</div>
+    </div>
+    <button class="langbtn" id="lang-btn">English</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="safety"><span class="ic">⚠️</span><span id="safety-txt"></span></div>
+  <nav class="tabs">
+    <button class="tab on" data-tab="live" id="tabbtn-live">లైవ్ బైక్</button>
+    <button class="tab" data-tab="engine" id="tabbtn-engine">3D ఇంజిన్</button>
+    <button class="tab" data-tab="asm" id="tabbtn-asm">తయారీ</button>
+    <button class="tab" data-tab="parts" id="tabbtn-parts">భాగాలు</button>
+    <button class="tab" data-tab="problems" id="tabbtn-problems">సమస్య → పరిష్కారం</button>
+  </nav>
+
+  <section id="sec-live" class="on">
+    <h2 class="sec" id="live-title"></h2>
+    <div class="livewrap"><div class="livescroll" id="livescroll"><canvas id="livecv"></canvas></div></div>
+    <button class="zoombtn" id="zoom-btn"></button>
+    <div class="sndnote" id="snd-note"></div>
+    <button class="shortbtn" id="asm-short"></button>
+    <button class="brakebtn" id="brake-btn"></button>
+    <div class="livelegend" id="live-legend"></div>
+    <div class="enginbox"><div class="tag" id="inset-tag"></div><img src="img/fourstroke.gif" alt="engine"></div>
+    <div class="caption" id="live-caption"></div>
+  </section>
+
+  <section id="sec-engine">
+    <h2 class="sec" id="cut-title"></h2>
+    <div class="cutbox vecbox">
+      <div class="cutbar"><span class="strokepill st0" id="cut-pill">1</span><span class="strokename" id="cut-name"></span></div>
+      <canvas id="vecv"></canvas>
+    </div>
+    <div class="caption" id="cut-desc"></div>
+    <div class="caption" id="vec-note"></div>
+    <h2 class="sec" id="real-title"></h2>
+    <div class="cutbox"><canvas id="cutcv" width="308" height="668"></canvas></div>
+    <div class="caption" id="cut-note"></div>
+    <h2 class="sec" id="sim-title"></h2>
+    <div class="viewbox">
+      <div class="strokebar">
+        <span class="strokepill st0" id="stroke-pill">1</span>
+        <span class="strokename" id="stroke-name"></span>
+      </div>
+      <canvas id="gl"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="play-btn">⏸</button>
+      <div class="spd"><span id="spd-lbl">వేగం</span><input type="range" id="spd" min="20" max="300" value="100"></div>
+    </div>
+    <div class="hint" id="orbit-hint"></div>
+    <div class="caption" id="engine-caption"></div>
+    <div class="sgrid" id="stroke-cards"></div>
+  </section>
+
+  <section id="sec-asm">
+    <h2 class="sec" id="asm-title"></h2>
+    <div class="asmmode"><button class="asmm on" id="asm-bike"></button><button class="asmm" id="asm-car"></button></div>
+    <div class="livewrap asmwrap"><canvas id="asmcv"></canvas></div>
+    <div class="asmstep"><span class="asmnum" id="asm-num"></span><span class="asmname" id="asm-name"></span></div>
+    <div class="asmctl"><button class="pbtn" id="asm-prev">‹</button><button class="pbtn" id="asm-play"></button><button class="pbtn" id="asm-next">›</button></div>
+    <div class="asmdots" id="asm-dots"></div>
+    <div class="caption" id="asm-text"></div>
+    <div class="asmphoto"><img id="asm-photo" alt=""><canvas id="asm-crop" width="960" height="600"></canvas><div class="hint" id="asm-cap"></div></div>
+    <div class="caption" id="asm-note"></div>
+  </section>
+
+  <section id="sec-parts">
+    <h2 class="sec" id="parts-title"></h2>
+    <div id="parts-list"></div>
+  </section>
+
+  <section id="sec-problems">
+    <h2 class="sec" id="problems-title"></h2>
+    <div class="plist" id="problems-list"></div>
+    <div class="pdetail card" id="problem-detail"></div>
+  </section>
+
+  <footer>
+    <div class="f1" id="disclaimer"></div>
+    <div class="f2">SV MECHONIC PRO — <span id="foot-note"></span></div>
+  </footer>
+</div>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="mini3d.js"></script>
+<script>
+/* ---------- Language data ---------- */
+var LANG = 'te';
+var T = {
+  te: {
+    htitle:'బైక్ ల్యాబ్', langbtn:'English',
+    safety:'ముందు జాగ్రత్త: వేడి ఇంజిన్, పెట్రోల్, బ్యాటరీ ఆసిడ్ ప్రమాదకరం. ఏ పని చేసే ముందు ఇంజిన్ ఆపి, చల్లారనివ్వండి. బైక్‌ను సెంటర్ స్టాండ్ మీద ఉంచండి.',
+    tabLive:'లైవ్ బైక్', tabEngine:'3D ఇంజిన్', tabParts:'భాగాలు', tabProblems:'సమస్య → పరిష్కారం',
+    liveTitle:'లైవ్ బైక్ — అన్ని భాగాలు కలిసి పనిచేయడం',
+    brakeBtn:'🛑 బ్రేక్ వేసి చూడండి (నొక్కి పట్టుకోండి)',
+    brakeOn:'బ్రేక్ పనిచేస్తోంది — డిస్క్ పట్టుకుంటోంది, టైర్లు ఆగుతున్నాయి',
+    liveLegend:['తిరుగుతున్న టైర్లు','కదుతున్న చైన్ & స్ప్రాకెట్లు','డిస్క్ బ్రేకులు','లోపల: 4-స్ట్రోక్ ఇంజిన్'],
+    liveCaption:'నిజమైన బైక్ ఫోటో మీదే చేసిన యానిమేషన్: ఇంజిన్ శక్తి చైన్ ద్వారా వెనుక టైరుకు వెళ్తుంది. బ్రేక్ బటన్ నొక్కి పట్టుకుంటే డిస్క్ బ్రేక్ ఎలా ఆపుతుందో చూడండి. ఏ భాగాన్నైనా తాకితే దాని శబ్దం వినిపిస్తుంది.',
+    speed:'వేగం', orbit:'తిప్పడానికి: ఒక వేలుతో గీయండి. జూమ్: రెండు వేళ్లతో.',
+    caption:'ఇది 4-స్ట్రోక్ ఇంజిన్ యొక్క సరళీకృత 3D నమూనా. నిజమైన ఇంజిన్‌లో మరెన్నో భాగాలు ఉంటాయి; భాగాల అమరిక బైక్ మోడల్ బట్టి మారుతుంది.',
+    partsTitle:'బైక్ భాగాలు — పేరు, పని, పరీక్ష',
+    problemsTitle:'సమస్య వచ్చినప్పుడు ఏం చూడాలి?',
+    job:'పని', signs:'ఖరాబయ్యే సంకేతాలు', check:'ప్రాథమిక పరీక్ష',
+    causes:'సాధ్యమైన కారణాలు (క్రమంలో)', steps:'దశలవారీ పరీక్ష',
+    fix:'పరిష్కారం', ws:'వర్క్‌షాప్‌కి వెళ్లాల్సిన సమయం', sf:'జాగ్రత్త',
+    disclaimer:'ఈ పేజీ నేర్చుకోవడానికి మార్గదర్శి మాత్రమే — ఇది సర్వీస్ మ్యాన్యువల్ కాదు. పెద్ద మరమ్మతులు అనుభవమున్న మెకానిక్ వద్దనే చేయించండి.',
+    foot:'ఉచిత శిక్షణా మాడ్యూల్',
+    strokes:[
+      {n:'1. ప్రవేశం (Intake)', d:'పిస్టన్ క్రింకి దిగుతూ గాలి-ఇంధన మిశ్రమాన్ని లోపలికి తీస్తుంది. ప్రవేశ కవాటం తెరుస్తుంది.'},
+      {n:'2. కుదింపు (Compression)', d:'రెండు కవాటాలు మూసి ఉంటాయి. పిస్టన్ పైకి వచ్చి మిశ్రమాన్ని కుదిస్తుంది.'},
+      {n:'3. శక్తి (Power)', d:'స్పార్క్ ప్లగ్ మంట పెడుతుంది — పేలుడుతో పిస్టన్ క్రింకి నెట్టబడుతుంది. ఇదే బైక్ శక్తి.'},
+      {n:'4. ఉద్గారం (Exhaust)', d:'ఉద్గార కవాటం తెరుస్తుంది; పిస్టన్ పైకి వస్తూ కాలిన వాయువులను బయటకు పంపుతుంది.'}
+    ],
+    play:'▶', pause:'⏸', glfail:'మీ ఫోన్ 3D చూపడానికి తగ్గట్టు WebGL ఇవ్వడం లేదు. క్రింది భాగాలు, సమస్యల విభాగాలు అలాగే చూడండి.'
+  },
+  en: {
+    htitle:'Bike Lab', langbtn:'తెలుగు',
+    safety:'Safety first: hot engine, petrol and battery acid are dangerous. Switch off and let the engine cool before any work. Keep the bike on its centre stand.',
+    tabLive:'Live Bike', tabEngine:'3D Engine', tabParts:'Parts', tabProblems:'Problem → Fix',
+    liveTitle:'Live bike — every part working together',
+    brakeBtn:'🛑 Apply the brake (press and hold)',
+    brakeOn:'Brake working — the caliper grips the disc, wheels slow down',
+    liveLegend:['Spinning wheels','Moving chain & sprockets','Disc brakes','Inset: 4-stroke engine'],
+    liveCaption:'Animation made on the real bike photo: engine power goes through the chain to the rear wheel. Press and hold the brake button to see how the disc brake stops the wheel. Tap any part to hear its sound.',
+    speed:'Speed', orbit:'Drag with one finger to rotate. Pinch with two fingers to zoom.',
+    caption:'This is a simplified 3D model of a 4-stroke engine. A real engine has many more parts, and the exact layout varies by bike model.',
+    partsTitle:'Bike parts — name, job, basic check',
+    problemsTitle:'What to check when a problem comes',
+    job:'Job', signs:'Failure signs', check:'Basic check',
+    causes:'Likely causes (in order)', steps:'Step-by-step checks',
+    fix:'Fix', ws:'When to go to a workshop', sf:'Caution',
+    disclaimer:'This page is a learning guide only — it is not a service manual. Get big repairs done by an experienced mechanic.',
+    foot:'Free learning module',
+    strokes:[
+      {n:'1. Intake', d:'The piston moves down and draws the air-fuel mixture in. The intake valve is open.'},
+      {n:'2. Compression', d:'Both valves stay closed. The piston moves up and squeezes the mixture.'},
+      {n:'3. Power', d:'The spark plug fires — the explosion pushes the piston down. This is the bike\u2019s power.'},
+      {n:'4. Exhaust', d:'The exhaust valve opens; the piston moves up and pushes the burnt gases out.'}
+    ],
+    play:'▶', pause:'⏸', glfail:'This phone cannot show 3D (no WebGL). You can still use the Parts and Problems sections below.'
+  }
+};
+/* ---------- Parts data ---------- */
+var PARTS = [
+ {te:{n:'ఇంజిన్',e:'Engine',job:'బైక్ గుండె. పెట్రోల్ కాల్చి శక్తిని తయారుచేస్తుంది.',
+   sg:['టక్ టక్ / కిట్ కిట్ శబ్దాలు','నూనె లీక్','పవర్ తగ్గడం','పొగ రావడం'],
+   ck:'వారానికి ఒకసారి డిప్‌స్టిక్‌తో నూనె మట్టం చూడండి. కొత్త శబ్దాలు వినపడితే వెంటనే చూపించండి.'},
+  en:{n:'Engine',e:'ఇంజిన్',job:'The heart of the bike. Burns petrol to make power.',
+   sg:['Knocking or rattling sounds','Oil leaks','Loss of power','Smoke from exhaust'],
+   ck:'Check the oil level with the dipstick every week. If new sounds come, get it checked at once.'}},
+ {te:{n:'కార్బురేటర్',e:'Carburettor',job:'గాలి + పెట్రోల్ సరైన నిష్పత్తిలో కలిపి ఇంజిన్‌కు పంపుతుంది (పాత బైకులు).',
+   sg:['స్టార్ట్ చేయడం కష్టం','నల్ల పొగ','మైలేజీ తగ్గడం','ఐడ్లింగ్ నిలవదు'],
+   ck:'కార్బురేటర్ శుభ్రం చేయడం, ఐడ్లింగ్ స్క్రూ సరిచేయడం మెకానిక్ పని. డ్రెయిన్ స్క్రూ తిప్పి మురికి పెట్రోల్ వస్తుందేమో చూడవచ్చు.'},
+  en:{n:'Carburettor',e:'కార్బురేటర్',job:'Mixes air and petrol in the right ratio and feeds the engine (older bikes).',
+   sg:['Hard starting','Black smoke','Mileage drop','Unstable idling'],
+   ck:'Cleaning and idle-screw setting are a mechanic\u2019s job. You can open the drain screw to see if dirty petrol comes out.'}},
+ {te:{n:'ఫ్యూయల్ ఇంజెక్షన్ (FI)',e:'Fuel Injection',job:'కొత్త బైకుల్లో కంప్యూటర్ (ECU) ఇంధనాన్ని ఎలక్ట్రానిక్‌గా పంపుతుంది.',
+   sg:['చెక్-ఇంజిన్ లైట్ వెలుగుతూనే ఉండటం','జెర్క్‌గా నడవడం','స్టార్ట్ ఇబ్బంది'],
+   ck:'డ్యాష్‌బోర్డ్ మీద FI/చెక్-ఇంజిన్ లైట్ వస్తే మెకానిక్ వద్ద స్కానర్‌తో చూపించండి. స్వయంచాలకంగా ఏమీ విప్పవద్దు.'},
+  en:{n:'Fuel Injection (FI)',e:'ఫ్యూయల్ ఇంజెక్షన్',job:'In new bikes a computer (ECU) supplies fuel electronically.',
+   sg:['Check-engine light stays on','Jerky running','Starting trouble'],
+   ck:'If the FI/check-engine light comes on, get a mechanic to scan it. Do not open it yourself.'}},
+ {te:{n:'ఎయిర్ ఫిల్టర్',e:'Air Filter',job:'ఇంజిన్‌లోకి వెళ్లే గాలిని శుభ్రం చేస్తుంది — దుమ్ము ఆపుతుంది.',
+   sg:['పికప్ తగ్గడం','నల్ల పొగ','మైలేజీ తగ్గడం'],
+   ck:'ప్రతి సర్వీస్‌లో శుభ్రం చేయించండి / మార్చండి. దుమ్ము రోడ్ల మీద ఎక్కువ నడిస్తే మరింత త్వరగా చూడండి.'},
+  en:{n:'Air Filter',e:'ఎయిర్ ఫిల్టర్',job:'Cleans the air going into the engine — stops dust.',
+   sg:['Low pickup','Black smoke','Mileage drop'],
+   ck:'Get it cleaned or replaced at every service. If you ride on dusty roads, check it more often.'}},
+ {te:{n:'స్పార్క్ ప్లగ్',e:'Spark Plug',job:'ఇంజిన్‌లో మిశ్రమం కాలడానికి స్పార్క్ (మెరుపు) ఇస్తుంది.',
+   sg:['స్టార్ట్ కష్టం','మిస్‌ఫైర్ (గ్యాప్ గ్యాప్‌గా నడవడం)','మైలేజీ తగ్గడం'],
+   ck:'ప్లగ్ తీసి రంగు చూడండి: లేత గోధుమ రంగు = మంచిది; నల్లగా/నూనె అంటి ఉండటం = లోపం. గ్యాప్ సరిగా ఉండాలి. ప్లగ్ ధర చాలా తక్కువ.'},
+  en:{n:'Spark Plug',e:'స్పార్క్ ప్లగ్',job:'Gives the spark that burns the mixture inside the engine.',
+   sg:['Hard starting','Misfiring (engine runs with gaps)','Mileage drop'],
+   ck:'Remove the plug and look at the colour: light brown = good; black or oily = a problem. The gap must be right. A plug is very cheap.'}}
+];
+PARTS.push(
+ {te:{n:'క్లచ్',e:'Clutch',job:'ఇంజిన్ శక్తిని గేర్‌బాక్స్‌కు అనుసంధానిస్తుంది / విడదీస్తుంది — గేరు మారడానికి.',
+   sg:['క్లచ్ స్లిప్ (RPM పెరుగుతుంది, వేగం పెరగదు)','గేరు మారడం కష్టం','లీవర్ చాలా గట్టిగా/వదులుగా ఉండటం'],
+   ck:'లీవర్ వద్ద ఫ్రీ-ప్లే చూడండి — సాధారణంగా కొద్దిగా వదులు ఉండాలి. స్లిప్ అవుతుంటే క్లచ్ ప్లేట్స్ మారాల్సి రావచ్చు.'},
+  en:{n:'Clutch',e:'క్లచ్',job:'Connects and disconnects engine power to the gearbox — needed to change gears.',
+   sg:['Clutch slip (RPM rises, speed does not)','Hard gear change','Lever too tight or too loose'],
+   ck:'Check the free play at the lever — there should be a little slack. If it keeps slipping, clutch plates may need replacement.'}},
+ {te:{n:'చైన్ & స్ప్రాకెట్',e:'Chain & Sprocket',job:'ఇంజిన్ శక్తిని వెనుక టైరుకు అందిస్తుంది.',
+   sg:['కర్ర్ కర్ర్ / కిట కిట శబ్దం','జెర్క్‌గా నడవడం','చైన్ చాలా వదులుగా/గట్టిగా ఉండటం'],
+   ck:'ప్రతి 500 కి.మీ.లకు శుభ్రం చేసి గ్రీజు/లూబ్ వేయండి. వదులు చూడండి — మధ్యలో కొద్దిగా కదలాలి (సుమారు 20–30 మి.మీ.).'},
+  en:{n:'Chain & Sprocket',e:'చైన్ & స్ప్రాకెట్',job:'Carries engine power to the rear wheel.',
+   sg:['Rattling noise','Jerky running','Chain too loose or too tight'],
+   ck:'Clean and lube every 500 km. Check slack — it should move a little at the middle (about 20–30 mm).'}},
+ {te:{n:'బ్రేకులు',e:'Brakes',job:'బైక్ ఆపడానికి — ముందు డిస్క్ / డ్రమ్, వెనుక డ్రమ్ / డిస్క్.',
+   sg:['బ్రేకు బలంగా పట్టకపోవడం','కీచ్ శబ్దం','లీవర్ పూర్తిగా లోపలికి వెళ్లడం'],
+   ck:'డిస్క్ అయితే ప్యాడ్ మందం, బ్రేక్ నూనె మట్టం చూడండి. డ్రమ్ అయితే ఫ్రీ-ప్లే సరిచేయండి. బ్రేకులు బలహీనంగా ఉంటే బైక్ నడపవద్దు!'},
+  en:{n:'Brakes',e:'బ్రేకులు',job:'Stops the bike — disc or drum at front, drum or disc at rear.',
+   sg:['Weak braking','Squealing noise','Lever travels all the way in'],
+   ck:'For a disc, check pad thickness and brake-fluid level. For a drum, adjust the free play. Never ride with weak brakes!'}},
+ {te:{n:'బ్యాటరీ',e:'Battery',job:'సెల్ఫ్-స్టార్ట్, లైట్లు, హారన్ కోసం విద్యుత్ ఇస్తుంది.',
+   sg:['హారన్ మొద్దుగా మొగడం','లైట్లు మసకగా వెలగడం','సెల్ఫ్ పడకపోవడం'],
+   ck:'టెర్మినల్స్ శుభ్రంగా, గట్టిగా ఉండాలి. బ్యాటరీ వయసు 2–3 సంవత్సరాలు దాటితే కొత్తది వేయించడం మంచిది.'},
+  en:{n:'Battery',e:'బ్యాటరీ',job:'Supplies electricity for self-start, lights and horn.',
+   sg:['Weak horn','Dim lights','Self-start not working'],
+   ck:'Terminals must be clean and tight. If the battery is over 2–3 years old, replacing it is a good idea.'}},
+ {te:{n:'టైర్లు',e:'Tyres',job:'రోడ్డును పట్టుకోవడం — బ్రేకింగ్, టర్నింగ్ అన్నీ టైర్ల మీదే ఆధారపడతాయి.',
+   sg:['ట్రెడ్ తగ్గిపోవడం','పగుళ్లు','తరచూ పంక్చర్ అవ్వడం'],
+   ck:'వారానికి ఒకసారి గాలి ప్రెషర్ చూడండి (ట్యాంక్/మ్యాన్యువల్ మీద విలువ ఉంటుంది). ట్రెడ్ చాలా తగ్గితే కొత్త టైరు వేయండి.'},
+  en:{n:'Tyres',e:'టైర్లు',job:'Grip the road — braking and turning all depend on the tyres.',
+   sg:['Worn tread','Cracks','Frequent punctures'],
+   ck:'Check air pressure once a week (the value is on the bike or in the manual). If the tread is too low, fit a new tyre.'}}
+);
+/* ---------- Problems data ---------- */
+var PROBLEMS = [
+ {em:'🔑', te:{n:'బైక్ స్టార్ట్ కావడం లేదు',
+   c:['ట్యాంక్‌లో పెట్రోల్ లేదు / ఫ్యూయల్ ట్యాప్ ఆఫ్‌లో ఉంది','కిల్ స్విచ్ ఆఫ్ స్థితిలో ఉంది','బ్యాటరీ డౌన్','స్పార్క్ ప్లగ్ ఖరాబు/తడిగా ఉంది','చలి కాలంలో చోక్ అవసరం (కార్బురేటర్ బైకులు)','FI లోపం (కొత్త బైకులు)'],
+   s:['ట్యాంక్‌లో పెట్రోల్ ఉందా చూడండి; ఫ్యూయల్ ట్యాప్ ON/RESERVE లో ఉంచండి','కిల్ స్విచ్ RUN స్థితిలో ఉందా చూడండి','హారన్, లైట్లు ఆపండి — మొద్దుగా ఉంటే బ్యాటరీ డౌన్','కిక్ స్టార్ట్ ప్రయత్నించండి','కార్బురేటర్ బైకు అయితే చోక్ లాగి ప్రయత్నించండి','అయినా రాకపోతే ప్లగ్ తీసి చూడండి — తడిగా/నల్లగా ఉంటే శుభ్రం చేసి వాపసు పెట్టండి'],
+   f:'ఎక్కువ సార్లు పెట్రోల్, కిల్ స్విచ్, ప్లగ్ ఇవే కారణం. ప్లగ్ మారడం చాలా చౌక.',
+   w:'అన్నీ చూసినా స్టార్ట్ కాకపోతే, లేదా FI లైట్ వస్తుంటే వర్క్‌షాప్‌కి వెళ్లండి.'},
+  en:{n:'Bike does not start',
+   c:['No petrol in tank / fuel tap is OFF','Kill switch is OFF','Battery is down','Spark plug is bad or wet','Cold weather needs choke (carburettor bikes)','FI fault (new bikes)'],
+   s:['Check petrol in the tank; put the fuel tap on ON/RESERVE','Check the kill switch is at RUN','Try horn and lights — if weak, the battery is down','Try the kick start','On a carburettor bike, pull the choke and try','If it still fails, remove the plug — if wet or black, clean it and refit'],
+   f:'Most of the time the cause is petrol, the kill switch or the plug. A new plug is very cheap.',
+   w:'If nothing works, or the FI light is on, go to a workshop.'}},
+ {em:'🌡️', te:{n:'ఇంజిన్ ఎక్కువగా వేడెక్కడం',
+   c:['ఇంజిన్ నూనె తక్కువగా ఉంది','నూనె చాలా పాతదైంది','కూలింగ్ ఫిన్స్ మీద దుమ్ము/నూనె పేరుకుంది','ఎక్కువసేపు ఐడ్లింగ్ / ట్రాఫిక్‌లో ఎక్కువ','తక్కువ గేరులో ఎక్కువ వేగం'],
+   s:['ఇంజిన్ చల్లారిన తర్వాతే డిప్‌స్టిక్‌తో నూనె మట్టం చూడండి','ఫిన్స్ శుభ్రంగా ఉన్నాయా చూడండి','నూనె ఎప్పుడు మార్చారో గుర్తు చేసుకోండి (సాధారణంగా ప్రతి 3000–4000 కి.మీ.)'],
+   f:'నూనె తక్కువగా ఉంటే సరైన గ్రేడ్ నూనె పూయండి; పాతదైతే మార్చండి. ఫిన్స్ శుభ్రం చేయండి.',
+   w:'నూనె సరిగా ఉన్నా వేడెక్కుతూనే ఉంటే, టక్ శబ్దం వస్తుంటే వెంటనే ఆపి మెకానిక్‌ను చూపించండి.',
+   sf:'వేడి ఇంజిన్‌ను ఎప్పుడూ తాకవద్దు — కాలే ప్రమాదం!'},
+  en:{n:'Engine overheating',
+   c:['Engine oil is low','Oil is very old','Dust or oil caked on cooling fins','Long idling / heavy traffic','High speed in low gear'],
+   s:['Only after the engine cools, check oil level with the dipstick','Check the fins are clean','Remember when the oil was last changed (usually every 3000–4000 km)'],
+   f:'If oil is low, top up with the right grade; if old, change it. Clean the fins.',
+   w:'If it still overheats with correct oil, or knocking starts, stop at once and see a mechanic.',
+   sf:'Never touch a hot engine — burn risk!'}},
+ {em:'⛽', te:{n:'మైలేజీ తగ్గడం',
+   c:['ఎయిర్ ఫిల్టర్ మురికిగా ఉంది','టైర్లలో గాలి తక్కువ','స్పార్క్ ప్లగ్ పాతది','చైన్ పొడిగా/గట్టిగా ఉంది','కార్బురేటర్ ట్యూనింగ్ తప్పు','హఠాత్తుగా యాక్సిలరేట్ చేయడం, హఠాత్తుగా బ్రేక్ వేయడం'],
+   s:['ఎయిర్ ఫిల్టర్ చూడండి','టైర్ ప్రెషర్ చూడండి','ప్లగ్ రంగు చూడండి','చైన్ వదులు, గ్రీజు చూడండి'],
+   f:'ఫిల్టర్ శుభ్రం, సరైన ప్రెషర్, కొత్త ప్లగ్, చైన్ లూబ్ — వీటితోనే మైలేజీ మెరుగవుతుంది. సరిగా నడపడం కూడా ముఖ్యం.',
+   w:'వీన్నన్నిటి తర్వాతా మైలేజీ రాకపోతే కార్బురేటర్ ట్యూనింగ్ మెకానిక్ చేయాలి.'},
+  en:{n:'Poor mileage',
+   c:['Dirty air filter','Low tyre pressure','Old spark plug','Dry or tight chain','Wrong carburettor tuning','Hard acceleration and hard braking'],
+   s:['Check the air filter','Check tyre pressure','Check plug colour','Check chain slack and lube'],
+   f:'Clean filter, right pressure, new plug, chain lube — these alone improve mileage. Smooth riding matters too.',
+   w:'If mileage stays poor after all this, a mechanic should tune the carburettor.'}},
+ {em:'⛓️', te:{n:'చైన్ శబ్దం / జెర్క్',
+   c:['చైన్ పొడిగా ఉంది (గ్రీజు లేదు)','చైన్ చాలా వదులుగా లేదా గట్టిగా ఉంది','చైన్-స్ప్రాకెట్ కిట్ తరిగిపోయింది'],
+   s:['మధ్యలో చైన్ వదులు కొలవండి (20–30 మి.మీ.)','చైన్ మీద మురికి/తుప్పు చూడండి','స్ప్రాకెట్ పళ్లు మాటై/వంగి ఉన్నాయా చూడండి'],
+   f:'శుభ్రం చేసి గ్రీజు వేయండి; వదులు సరిచేయండి. కిట్ తరిగితే చైన్ + రెండు స్ప్రాకెట్లు కలిపి మారాలి.',
+   w:'చైన్ తరచూ విడిపోతుంటే లేదా స్ప్రాకెట్ పళ్లు తరిగి ఉంటే వర్క్‌షాప్‌లో కిట్ మారించండి.',
+   sf:'చైన్ వదులు సరిచేసేటప్పుడు ఇంజిన్ ఆపి ఉండాలి; వేళ్లు జాగ్రత్త!'},
+  en:{n:'Chain noise / jerking',
+   c:['Chain is dry (no lube)','Chain too loose or too tight','Chain-sprocket kit is worn out'],
+   s:['Measure chain slack at the middle (20–30 mm)','Look for dirt or rust on the chain','Check whether sprocket teeth are sharp or bent'],
+   f:'Clean and lube; adjust slack. If worn, the chain and both sprockets are changed together.',
+   w:'If the chain keeps coming loose or the teeth are worn, get the kit replaced at a workshop.',
+   sf:'The engine must be off while adjusting the chain; mind your fingers!'}}
+];
+PROBLEMS.push(
+ {em:'🛑', te:{n:'బ్రేకులు బలంగా పట్టడం లేదు',
+   c:['బ్రేక్ ప్యాడ్లు/షూలు తరిగిపోయాయి','బ్రేక్ నూనె తక్కువ (డిస్క్)','లైన్‌లో గాలి చేరింది (డిస్క్)','కేబుల్ సాగింది (డ్రమ్)','డిస్క్/డ్రమ్ మీద నూనె పడింది'],
+   s:['లీవర్/పెడల్ ఎంత లోపలికి వెళ్తుందో చూడండి','డిస్క్ అయితే నూనె మట్టం కిటికీలో చూడండి','ప్యాడ్ మందం చూడండి','డ్రమ్ అయితే నట్‌తో ఫ్రీ-ప్లే సరిచేయండి'],
+   f:'ప్యాడ్లు/షూలు తరిగితే వెంటనే మార్చండి. నూనె తక్కువైతే కారణం కనుగొని పూయించండి.',
+   w:'నూనె లీక్ అవుతుంటే లేదా సరిచేసినా పట్టకపోతే వెంటనే వర్క్‌షాప్‌కి. బ్రేకులతో రాజీ పడవద్దు!',
+   sf:'బ్రేకులు బలహీనంగా ఉన్న బైక్ నడపవద్దు — ప్రమాదం!'},
+  en:{n:'Weak brakes',
+   c:['Brake pads/shoes worn out','Low brake fluid (disc)','Air in the line (disc)','Cable stretched (drum)','Oil on the disc/drum'],
+   s:['Check how far the lever/pedal travels','For a disc, check the fluid level window','Check pad thickness','For a drum, adjust free play with the nut'],
+   f:'If pads or shoes are worn, replace them at once. If fluid is low, find the cause and top up.',
+   w:'If fluid leaks or braking stays weak after adjustment, go to a workshop at once. Never compromise on brakes!',
+   sf:'Do not ride a bike with weak brakes — it is dangerous!'}},
+ {em:'🔋', te:{n:'బ్యాటరీ ఛార్జ్ తగ్గడం',
+   c:['లైట్లు ఆన్ చేసి మర్చిపోయారు','టెర్మినల్స్ వదులుగా/తుప్పుగా ఉన్నాయి','బ్యాటరీ పాతదైంది (2–3 సం.)','ఛార్జింగ్ వ్యవస్థ లోపం'],
+   s:['టెర్మినల్స్ గట్టిగా ఉన్నాయా చూడండి; తుప్పు ఉంటే శుభ్రం చేయండి','బ్యాటరీ మీద తేదీ చూడండి','కొంత దూరం నడిపిన తర్వాత సెల్ఫ్ పడుతుందా చూడండి'],
+   f:'టెర్మినల్స్ శుభ్రం చేసి గట్టిగా కట్టండి. పాత బ్యాటరీ అయితే మార్చండి.',
+   w:'కొత్త బ్యాటరీ వేసినా ఛార్జ్ నిలవకపోతే ఛార్జింగ్ కాయిల్/రెగ్యులేటర్ చూపించాలి.'},
+  en:{n:'Battery draining',
+   c:['Lights left on','Loose or corroded terminals','Old battery (2–3 years)','Charging system fault'],
+   s:['Check the terminals are tight; clean off corrosion','Check the date on the battery','After riding some distance, check if the self-start works'],
+   f:'Clean and tighten the terminals. Replace an old battery.',
+   w:'If even a new battery does not hold charge, the charging coil or regulator must be checked.'}},
+ {em:'💨', te:{n:'తెల్ల పొగ రావడం',
+   c:['ఉదయం చలిగా ఉన్నప్పుడు తేమ కాలడం — ఇది సాధారణం','ఇంజిన్ వేడెక్కినా పొగ ఆగకపోవడం — లోపం ఉండవచ్చు'],
+   s:['ఉదయం కొద్దిసేపు తెల్ల పొగ వచ్చి ఆగిపోతుంటే భయం అవసరం లేదు','నీటి వాసన/తీపి వాసన ఉందా గమనించండి','పొగ నిరంతరంగా వస్తుందా చూడండి'],
+   f:'చలి స్టార్ట్‌పై లేత పొగ సాధారణం; ఇంజిన్ వేడెక్కాక ఆగాలి.',
+   w:'వేడెక్కినా మందంగా తెల్ల పొగ వస్తూనే ఉంటే మెకానిక్‌ను చూపించండి.'},
+  en:{n:'White smoke',
+   c:['Morning cold start burns off moisture — this is normal','Smoke that does not stop after warm-up can mean a fault'],
+   s:['A little white smoke in the morning that stops is no worry','Notice any sweet or unusual smell','Watch whether the smoke keeps coming'],
+   f:'Light smoke on a cold start is normal; it should stop once the engine warms up.',
+   w:'If thick white smoke continues after warm-up, show it to a mechanic.'}},
+ {em:'🔵', te:{n:'నీలి రంగు పొగ రావడం',
+   c:['ఇంజిన్ నూనె కాలుతోంది — పిస్టన్ రింగ్స్ తరిగాయి','వాల్వ్ సీల్స్ పాడయాయి'],
+   s:['నూనె మట్టం తగ్గుతోందా వారానికి చూడండి','యాక్సిలరేట్ చేసినప్పుడు పొగ ఎక్కువవుతుందా చూడండి'],
+   f:'ఇది ఇంజిన్ లోపలి భాగాల లోపం — ఇంటి వద్ద చేయలేని పని.',
+   w:'నీలి పొగ వస్తుంటే ఆలస్యం చేయకుండా వర్క్‌షాప్‌కి వెళ్లండి; ఆలస్యమైతే ఇంజిన్ ఖర్చు పెరుగుతుంది.'},
+  en:{n:'Blue smoke',
+   c:['The engine is burning oil — piston rings are worn','Valve seals have failed'],
+   s:['Check weekly whether the oil level is dropping','See if the smoke increases when you accelerate'],
+   f:'This is a fault inside the engine — not a home job.',
+   w:'Go to a workshop without delay; waiting makes the engine repair costlier.'}},
+ {em:'⚙️', te:{n:'గేరు జారడం / గేరు మారడం కష్టం',
+   c:['క్లచ్ అడ్జస్ట్‌మెంట్ తప్పు','క్లచ్ ప్లేట్స్ తరిగిపోయాయి','గేర్ నూనె తక్కువ/పాతది'],
+   s:['క్లచ్ లీవర్ ఫ్రీ-ప్లే చూడండి','గేరు మార్చుకున్నప్పుడు క్రాక్ శబ్దం వస్తుందా గమనించండి','నూనె మట్టం చూడండి'],
+   f:'లీవర్ ఫ్రీ-ప్లే సరిచేయడం ఇంటి పని. దానితో సరిపోకపోతే క్లచ్ ప్లేట్స్ మారాలి.',
+   w:'అడ్జస్ట్ చేసినా గేరు జారుతూనే ఉంటే వర్క్‌షాప్‌లో క్లచ్ ప్లేట్స్ మారించండి.'},
+  en:{n:'Gear slipping / hard gear change',
+   c:['Wrong clutch adjustment','Clutch plates worn out','Low or old gearbox oil'],
+   s:['Check the clutch-lever free play','Notice if a clunk comes while changing gears','Check the oil level'],
+   f:'Adjusting the lever free play is a home job. If that does not fix it, clutch plates need replacement.',
+   w:'If gears still slip after adjustment, get clutch plates replaced at a workshop.'}}
+);
+</script>
+<script>
+/* ---------- UI logic ---------- */
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, txt){
+  var d = document.createElement(tag);
+  if(cls) d.className = cls;
+  if(txt !== undefined) d.textContent = txt;
+  return d;
+}
+function li(items, ordered){
+  var u = el(ordered ? 'ol' : 'ul');
+  (items||[]).forEach(function(x){ u.appendChild(el('li','',x)); });
+  return u;
+}
+
+function renderStatic(){
+  var t = T[LANG];
+  document.documentElement.lang = LANG;
+  $('h-title').textContent = t.htitle;
+  $('lang-btn').textContent = t.langbtn;
+  $('safety-txt').textContent = t.safety;
+  $('tabbtn-live').textContent = t.tabLive;
+  $('live-title').textContent = t.liveTitle;
+  $('brake-btn').textContent = t.brakeBtn;
+  $('inset-tag').textContent = (LANG==='te'?'ఇంజిన్ లోపల':'Inside engine');
+  $('live-caption').textContent = t.liveCaption;
+  var lg = $('live-legend'); lg.innerHTML = '';
+  t.liveLegend.forEach(function(s){ var c=document.createElement('span'); c.className='chip'; c.textContent='⚙ '+s; lg.appendChild(c); });
+  $('tabbtn-engine').textContent = t.tabEngine;
+  $('tabbtn-parts').textContent = t.tabParts;
+  $('tabbtn-problems').textContent = t.tabProblems;
+  $('spd-lbl').textContent = t.speed;
+  $('orbit-hint').textContent = t.orbit;
+  $('engine-caption').textContent = t.caption;
+  $('parts-title').textContent = t.partsTitle;
+  $('problems-title').textContent = t.problemsTitle;
+  $('disclaimer').textContent = t.disclaimer;
+  $('foot-note').textContent = t.foot;
+  // stroke cards
+  var sc = $('stroke-cards'); sc.innerHTML = '';
+  t.strokes.forEach(function(s, i){
+    var c = el('div','scard');
+    var h = el('h4');
+    var dot = el('span','dot'); dot.style.background = ['#38bdf8','#facc15','#f97316','#a3a3a3'][i];
+    h.appendChild(dot); h.appendChild(el('span','',s.n));
+    c.appendChild(h); c.appendChild(el('p','',s.d));
+    sc.appendChild(c);
+  });
+}
+
+var GENICON={3:'<svg viewBox="0 0 48 48"><defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect x="6" y="10" width="36" height="28" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/><g stroke="url(#gf)" stroke-width="3" stroke-linecap="round"><path d="M12 14v20M18 14v20M24 14v20M30 14v20M36 14v20"/></g></svg>',5:'<svg viewBox="0 0 48 48"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#64748b"/></linearGradient></defs><g fill="url(#gc)" stroke="#1e293b" stroke-width="1.5"><ellipse cx="24" cy="34" rx="18" ry="6"/><ellipse cx="24" cy="28" rx="18" ry="6" fill="#f59e0b"/><ellipse cx="24" cy="22" rx="18" ry="6"/><ellipse cx="24" cy="16" rx="18" ry="6" fill="#f59e0b"/></g><circle cx="24" cy="16" r="3" fill="#1e293b"/></svg>'};
+function renderParts(){
+  var t = T[LANG], box = $('parts-list');
+  var olds = box.querySelectorAll('.mini');
+  for(var z=0;z<olds.length;z++) Mini3D.unmount(olds[z]);
+  box.innerHTML = '';
+  PARTS.forEach(function(p, i){
+    var d = p[LANG];
+    var card = el('div','part');
+    var btn = el('button');
+    btn.appendChild(el('span','pnum', String(i+1)));
+    var ik0=PIMG['p'+i], ic=el('span','ficon'+(ik0?'':' gen'));
+    if(ik0){ var im0=new Image(); im0.src='img/'+ik0+'.jpg'; im0.alt=''; im0.loading='lazy'; ic.appendChild(im0); }
+    else { ic.innerHTML=GENICON[i]||GENICON[3]; ic.title=(LANG==='te'?'సాధారణ చిహ్నం (నిజమైన ఫోటో కాదు)':'Generic icon (not a real photo)'); }
+    btn.appendChild(ic);
+    var nm = el('span','nm');
+    nm.appendChild(el('div','a', d.n));
+    nm.appendChild(el('div','b', d.e));
+    btn.appendChild(nm);
+    btn.appendChild(el('span','arw','›'));
+    var body = el('div','pbody');
+    var vb = el('button','vbtn','\uD83D\uDD0A '+(LANG==='te'?'వినండి':'Listen'));
+    vb.addEventListener('click', function(ev){ ev.stopPropagation(); toggleSpeak(vb,'p'+i,function(){return speakPart(i);}); });
+    body.appendChild(vb);
+    body.appendChild(buildLoc('p'+i, d.n + (d.e ? ' • ' + d.e : '')));
+    var pk = PIMG['p'+i];
+    if(pk){ var pi=el('img','partimg'); pi.src='img/'+pk+'.jpg'; pi.alt=d.e||d.n; pi.loading='lazy'; body.appendChild(pi); }
+    if(i===0){
+      var fs=el('img','partimg fsanim'); fs.src='img/fourstroke.gif'; fs.alt='4-stroke animation'; fs.loading='lazy'; body.appendChild(fs);
+      body.appendChild(el('div','hint',(LANG==='te'?'నిజమైన ఇంజిన్ కట్అవే యానిమేషన్ — 4 స్ట్రోక్ చక్రం.':'Real engine cutaway animation — the 4-stroke cycle.')));
+    }
+    body.appendChild(el('h5','',t.job)); body.appendChild(el('p','',d.job));
+    body.appendChild(el('h5','',t.signs)); body.appendChild(li(d.sg,false));
+    body.appendChild(el('h5','',t.check)); body.appendChild(el('p','',d.ck));
+    var mini = el('div','mini');
+    body.appendChild(mini);
+    btn.addEventListener('click', function(){
+      var willOpen = !card.classList.contains('open');
+      var all = box.querySelectorAll('.part.open');
+      for(var k=0;k<all.length;k++){
+        all[k].classList.remove('open');
+        var ms = all[k].querySelectorAll('.mini');
+        for(var k2=0;k2<ms.length;k2++) Mini3D.unmount(ms[k2]);
+      }
+      if(willOpen){ card.classList.add('open'); Mini3D.mount(mini,'p'+i); }
+      else stopSpeak();
+    });
+    card.appendChild(btn); card.appendChild(body);
+    box.appendChild(card);
+  });
+}
+
+var openProb = -1;
+var LOC={
+  p0:{d:[[57,60]]}, p1:{d:[[52,50]]}, p2:{d:[[54,50]]}, p3:{d:[[44,48]]},
+  p4:{d:[[56,51]]}, p5:{d:[[61,61]]}, p6:{d:[[20,71]]}, p7:{d:[[84,72]]},
+  p8:{d:[[36,48]]}, p9:{d:[[85,74],[19,74]]}
+};
+var Q2P={q0:'p4',q1:'p0',q2:'p3',q3:'p6',q4:'p7',q5:'p8',q6:'p0',q7:'p0',q8:'p5'};
+var PIMG={p0:'engine',p1:'carb',p2:'ecu',p4:'plug',p6:'chain',p7:'brake',p8:'battery',p9:'tyre'};
+var LOCCAP={te:'నిజమైన బైక్ చిత్రం — ఎరుపు గుర్తు ఈ భాగం ఎక్కడ ఉందో చూపిస్తుంది.', en:'Real bike image — the red marker shows where this part sits.'};
+function buildLoc(key,label){
+  var w=el('div','locmap');
+  var im=el('img','bikeimg'); im.src='img/bike-hd.webp'; im.alt='bike'; w.appendChild(im);
+  var dots=(LOC[key]||LOC.p0).d;
+  for(var z=0;z<dots.length;z++){
+    var dt=el('span','locdot'); dt.style.left=dots[z][0]+'%'; dt.style.top=dots[z][1]+'%';
+    w.appendChild(dt);
+  }
+  var xy0=dots[0];
+  var lb=el('span','loclab',label);
+  lb.style.top=Math.max(xy0[1],14)+'%';
+  if(xy0[0]<26){ lb.style.left='2%'; lb.style.transform='translate(0,-150%)'; }
+  else if(xy0[0]>74){ lb.style.left='auto'; lb.style.right='2%'; lb.style.transform='translate(0,-150%)'; }
+  else { lb.style.left=xy0[0]+'%'; }
+  w.appendChild(lb);
+  var cap=el('div','minicap',LOCCAP[LANG]); w.appendChild(cap);
+  return w;
+}
+var curVBtn = null;
+var curAudio = null;
+function stopSpeak(){
+  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+  if(curAudio){ try{curAudio.pause();}catch(e){} curAudio=null; }
+}
+function doSpeak(text,btn){
+  if(!('speechSynthesis' in window)) return false;
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = (LANG==='te') ? 'te-IN' : 'en-IN';
+    u.rate = 0.95;
+    var vs = speechSynthesis.getVoices() || [];
+    for(var i=0;i<vs.length;i++){
+      var vl = (vs[i].lang||'').toLowerCase().replace('_','-');
+      if((LANG==='te' && vl.indexOf('te')===0) || (LANG==='en' && vl==='en-in')){ u.voice = vs[i]; break; }
+    }
+    if(btn) u.onend = function(){ btn.classList.remove('on'); if(curVBtn===btn) curVBtn=null; };
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+function toggleSpeak(btn,key,textFn){
+  stopSpeak();
+  if(curVBtn===btn){ btn.classList.remove('on'); curVBtn=null; return; }
+  if(curVBtn) curVBtn.classList.remove('on');
+  var fallback=function(){
+    curAudio=null;
+    if(doSpeak(textFn(),btn)){ btn.classList.add('on'); curVBtn=btn; }
+  };
+  try{
+    var a=new Audio('audio/'+key+'_'+LANG+'.mp3');
+    a.onended=function(){ btn.classList.remove('on'); if(curVBtn===btn) curVBtn=null; if(curAudio===a) curAudio=null; };
+    a.onerror=fallback;
+    var pr=a.play();
+    if(pr && pr.catch) pr.catch(function(){ if(curAudio===a) fallback(); });
+    curAudio=a; btn.classList.add('on'); curVBtn=btn;
+  }catch(e){ fallback(); }
+}
+function speakPart(i){
+  var d=PARTS[i][LANG], t=T[LANG];
+  return d.n+'. '+t.job+': '+d.job+'. '+t.signs+': '+d.sg.join(', ')+'. '+t.check+': '+d.ck;
+}
+function speakProb(i){
+  var d=PROBLEMS[i][LANG], t=T[LANG];
+  var out=d.n+'. '+t.causes+': '+d.c.join(', ')+'. '+t.steps+': '+d.s.join(', ')+'. '+t.fix+': '+d.f+'. '+t.ws+': '+d.w;
+  if(d.sf) out+='. '+t.sf+': '+d.sf;
+  return out;
+}
+function renderProblems(){
+  var t = T[LANG], box = $('problems-list'); box.innerHTML = '';
+  PROBLEMS.forEach(function(p, i){
+    var d = p[LANG];
+    var b = el('button','prob' + (i===openProb ? ' on' : ''));
+    b.appendChild(el('span','em', p.em));
+    b.appendChild(el('span','', d.n));
+    b.addEventListener('click', function(){
+      openProb = (openProb === i) ? -1 : i;
+      renderProblems(); renderProbDetail(); if(window.__hp) window.__hp();
+    });
+    box.appendChild(b);
+  });
+  renderProbDetail();
+}
+function renderProbDetail(){
+  var t = T[LANG], det = $('problem-detail');
+  var olds = det.querySelectorAll('.mini');
+  for(var z2=0;z2<olds.length;z2++) Mini3D.unmount(olds[z2]);
+  stopSpeak();
+  det.innerHTML = '';
+  if(openProb < 0){ det.classList.remove('on'); return; }
+  det.classList.add('on');
+  var d = PROBLEMS[openProb][LANG];
+  det.appendChild(el('h3','', PROBLEMS[openProb].em + ' ' + d.n));
+  var vb2 = el('button','vbtn','\uD83D\uDD0A '+(LANG==='te'?'వినండి':'Listen'));
+  vb2.addEventListener('click', function(){ toggleSpeak(vb2,'q'+openProb,function(){return speakProb(openProb);}); });
+  det.appendChild(vb2);
+  det.appendChild(buildLoc(Q2P['q'+openProb]||'p0', d.n));
+  det.appendChild(el('h5','',t.causes)); det.appendChild(li(d.c,true));
+  det.appendChild(el('h5','',t.steps)); det.appendChild(li(d.s,true));
+  det.appendChild(el('h5','',t.fix)); det.appendChild(el('p','',d.f));
+  if(d.sf){ var s2 = el('div','safe2'); s2.appendChild(el('b','',t.sf + ': ')); s2.appendChild(el('span','',d.sf)); det.appendChild(s2); }
+  var w = el('div','ws'); w.appendChild(el('b','',t.ws + ': ')); w.appendChild(el('span','',d.w));
+  det.appendChild(w);
+  var qpk = PIMG[Q2P['q'+openProb]||''];
+  if(qpk){ var qi=el('img','partimg'); qi.src='img/'+qpk+'.jpg'; qi.alt=d.n; qi.loading='lazy'; det.appendChild(qi); }
+  var mini = el('div','mini');
+  det.appendChild(mini);
+  Mini3D.mount(mini, 'q' + openProb);
+  det.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+document.querySelectorAll('.tab').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    var tab = b.getAttribute('data-tab');
+    ['live','engine','asm','parts','problems'].forEach(function(k){
+      $('sec-'+k).classList.toggle('on', k === tab);
+    });
+    if(tab === 'engine' && window.__gl3dResize){ window.__gl3dResize(); setTimeout(window.__gl3dResize, 60); }
+    if(window.__hp) window.__hp();
+  });
+});
+$('lang-btn').addEventListener('click', function(){
+  LANG = (LANG === 'te') ? 'en' : 'te';
+  stopSpeak();
+  renderStatic(); renderParts(); renderProblems();
+  updateStrokeLabel();
+  Mini3D.caps();
+});
+renderStatic(); renderParts(); renderProblems();
+(function(){
+  var h = (location.hash || '').replace('#','');
+  if(['live','engine','asm','parts','problems','real3d','fullbike','fullcar'].indexOf(h) >= 0){
+    document.querySelector('.tab[data-tab="' + h + '"]').click();
+  }
+})();
+</script>
+<script>
+/* ---------- 3D 4-stroke engine (simplified) ---------- */
+var playing = true, theta = 0, speedF = 1, sparkT = 0;
+var pillColors = ['st0','st1','st2','st3'];
+function updateStrokeLabel(){
+  var idx = Math.floor((theta % (Math.PI*4)) / Math.PI);
+  if(!(idx>=0&&idx<4)) idx=0;
+  var t = T[LANG];
+  var pill = $('stroke-pill');
+  pill.textContent = String(idx+1);
+  pill.className = 'strokepill ' + pillColors[idx];
+  $('stroke-name').textContent = t.strokes[idx].n;
+}
+(function initGL(){
+  var canvas = $('gl');
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true});
+  } catch(e){
+    var fb = el('div','gl-fallback', T.te.glfail + ' / ' + T.en.glfail);
+    canvas.parentNode.replaceChild(fb, canvas);
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if('outputColorSpace' in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0e1730);
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(4.6, 3.4, 5.4);
+  scene.add(new THREE.HemisphereLight(0xdfeaff, 0x2a2118, 0.8));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.9);
+  dl.position.set(4, 8, 5); scene.add(dl);
+  var dl2 = new THREE.DirectionalLight(0x88aaff, 0.35);
+  dl2.position.set(-5, 3, -4); scene.add(dl2);
+
+  var M = {
+    block: new THREE.MeshStandardMaterial({color:0x3b82a0, transparent:true, opacity:0.22, roughness:0.4, metalness:0.3, side:THREE.DoubleSide}),
+    metal: new THREE.MeshStandardMaterial({color:0x9aa4ad, roughness:0.35, metalness:0.75}),
+    dark:  new THREE.MeshStandardMaterial({color:0x46536a, roughness:0.5, metalness:0.6}),
+    piston:new THREE.MeshStandardMaterial({color:0xf97316, roughness:0.35, metalness:0.5}),
+    valve: new THREE.MeshStandardMaterial({color:0xd8dee6, roughness:0.3, metalness:0.8}),
+    plug:  new THREE.MeshStandardMaterial({color:0xe8e4d8, roughness:0.6, metalness:0.1}),
+    wheel: new THREE.MeshStandardMaterial({color:0x38bdf8, roughness:0.4, metalness:0.6})
+  };
+  var g = new THREE.Group(); scene.add(g);
+  // engine block (transparent)
+  var block = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.6, 1.9), M.block);
+  block.position.y = 2.0; g.add(block);
+  // cylinder head
+  var head = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.5, 1.9), M.dark);
+  head.position.y = 3.5; g.add(head);
+  // cooling fins
+  for(var fi=0; fi<4; fi++){
+    var fin = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.09, 2.1), M.dark);
+    fin.position.y = 1.1 + fi*0.55; g.add(fin);
+  }
+  // piston
+  var piston = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.72, 28), M.piston);
+  g.add(piston);
+  // connecting rod
+  var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 1, 16), M.metal);
+  g.add(rod);
+  // crankshaft group
+  var crank = new THREE.Group(); g.add(crank);
+  var axle = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 2.6, 20), M.dark);
+  axle.rotation.x = Math.PI/2; crank.add(axle);
+  var R = 0.55, L = 1.9;
+  var web1 = new THREE.Mesh(new THREE.BoxGeometry(0.3, R*2, 0.28), M.metal);
+  web1.position.set(0, R/2, 0.55); crank.add(web1);
+  var web2 = web1.clone(); web2.position.z = -0.55; crank.add(web2);
+  var pin = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 1.4, 16), M.metal);
+  pin.rotation.x = Math.PI/2; pin.position.y = R; crank.add(pin);
+  var fly = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.22, 32), M.wheel);
+  fly.rotation.x = Math.PI/2; fly.position.z = 1.5; crank.add(fly);
+  // valves
+  var vIn = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1.0, 12), M.valve);
+  vIn.position.set(0.48, 3.9, 0); g.add(vIn);
+  var vEx = vIn.clone(); vEx.position.x = -0.48; g.add(vEx);
+  // spark plug + spark
+  var plug = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.55, 10), M.plug);
+  plug.position.set(0, 3.95, 0.45); g.add(plug);
+  var spark = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10),
+    new THREE.MeshBasicMaterial({color:0xfff36b, transparent:true, opacity:0}));
+  spark.position.set(0, 3.1, 0.45); g.add(spark);
+  var sparkLight = new THREE.PointLight(0xffe066, 0, 4);
+  sparkLight.position.copy(spark.position); g.add(sparkLight);
+  // floor grid
+  var grid = new THREE.GridHelper(10, 20, 0x2b3a5e, 0x1c2a4a);
+  grid.position.y = -1.0; scene.add(grid);
+
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 1.9, 0);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.minDistance = 3; controls.maxDistance = 14;
+  controls.maxPolarAngle = Math.PI * 0.55;
+
+  function resize(){
+    var w = canvas.parentNode.clientWidth, h = 340;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  window.__gl3dResize = resize;
+  resize();
+
+  $('play-btn').addEventListener('click', function(){
+    playing = !playing;
+    $('play-btn').textContent = playing ? T[LANG].pause : T[LANG].play;
+  });
+  $('play-btn').textContent = T[LANG].pause;
+  $('spd').addEventListener('input', function(){ speedF = this.value / 100; });
+
+  var up = new THREE.Vector3(0,1,0), dir = new THREE.Vector3();
+  var lastT = performance.now();
+  function frame(now){
+    requestAnimationFrame(frame);
+    var dt = Math.min((now - lastT)/1000, 0.05); if(!isFinite(dt)||dt<0) dt=0; lastT = now;
+    if(playing) theta += 2.4 * speedF * dt;
+    var s = Math.sin(theta), c = Math.cos(theta);
+    var pistonY = R*c + Math.sqrt(L*L - R*R*s*s);
+    piston.position.y = pistonY;
+    // rod from piston pin (0, pistonY) to crank pin (R*s, R*c)
+    var px=0, py=pistonY, cx=R*s, cy=R*c;
+    var mx=(px+cx)/2, my=(py+cy)/2;
+    rod.position.set(mx, my, 0);
+    dir.set(px-cx, py-cy, 0);
+    var len = dir.length();
+    rod.scale.set(1, len, 1);
+    rod.quaternion.setFromUnitVectors(up, dir.normalize());
+    crank.rotation.z = -theta;
+    // valves
+    var cyc = theta % (Math.PI*4);
+    var idx = Math.floor(cyc / Math.PI);
+    var prog = (cyc / Math.PI) - idx;
+    var lift = Math.sin(prog * Math.PI) * 0.22;
+    vIn.position.y = 3.9 - (idx===0 ? lift : 0);
+    vEx.position.y = 3.9 - (idx===3 ? lift : 0);
+    // spark at start of power stroke
+    if(idx===2 && prog < 0.12) sparkT = 0.18;
+    if(sparkT > 0){
+      sparkT -= dt;
+      var k = Math.max(sparkT,0)/0.18;
+      spark.material.opacity = k;
+      sparkLight.intensity = 2.2 * k;
+    }
+    updateStrokeLabel();
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ---------- Live Bike v6: photo animation with masked wheels, chain, brake, smoke, road ---------- */
+(function(){
+  var cv=$('livecv'); if(!cv) return;
+  var ctx=cv.getContext('2d'), IW=472, IH=300;
+  var img=new Image(); img.src='img/bike-hd.webp';
+  var REAR={cx:90,cy:213,rx:50,ry:50}, FRONT={cx:390,cy:221,rx:50,ry:50};
+  var RPOLY=[[88,160],[106,160],[124,168],[142,190],[168,212],[204,232],[218,250],[206,264],[172,248],[150,234],[138,224],[120,218],[104,222],[94,204],[86,184]];
+  var FPOLY=[[326,160],[376,160],[390,185],[399,205],[399,232],[384,232],[375,224],[352,224],[352,200],[335,196],[326,190]];
+  var RSP={x:90,y:214,r:19}, FSP={x:227,y:216,r:12};
+  var ROT_R={x:89,y:215,r:23}, ROT_F={x:390,y:221,r:29,ry:29};
+  REAR.pl=RPOLY; FRONT.pl=FPOLY; var K=3; var wR=null,wF=null,ang=0,spd=1.6,braking=false,dash=0,lastT=0,zoom=1,road=0,puffs=[],puffT=0;
+  function mk(c){ var d=c.rx*2*K, oc=document.createElement('canvas'); oc.width=d; oc.height=d;
+    var g=oc.getContext('2d'); g.beginPath(); g.arc(d/2,d/2,d/2,0,6.2832); g.clip();
+    g.drawImage(img,(c.cx-c.rx)*K,(c.cy-c.ry)*K,2*c.rx*K,2*c.ry*K,0,0,d,d);
+    var sy=c.rx/c.ry; var tmp=document.createElement('canvas'); tmp.width=d; tmp.height=d; tmp.getContext('2d').drawImage(oc,0,0);
+    g.save(); g.beginPath();
+    for(var i=0;i<c.pl.length;i++){ var X=(c.pl[i][0]-(c.cx-c.rx))*K, Y=(c.pl[i][1]-(c.cy-c.ry))*K*sy; if(i)g.lineTo(X,Y); else g.moveTo(X,Y); }
+    g.closePath(); g.clip(); g.translate(d/2,d/2); g.rotate(Math.PI); g.translate(-d/2,-d/2); g.drawImage(tmp,0,0); g.restore(); return oc; }
+  function poly(p){ ctx.beginPath(); ctx.moveTo(p[0][0],p[0][1]); for(var i=1;i<p.length;i++) ctx.lineTo(p[i][0],p[i][1]); ctx.closePath(); }
+  function wheel(w,c,pl){
+    ctx.save(); ctx.translate(c.cx,c.cy); ctx.scale(1,c.ry/c.rx); ctx.rotate(ang); ctx.drawImage(w,-c.rx,-c.rx,2*c.rx,2*c.rx); ctx.restore();
+    ctx.save(); poly(pl); ctx.clip(); ctx.drawImage(img,0,0,IW,IH); ctx.restore();
+  }
+  function size(){
+    var sc=$('livescroll'); var w=sc.clientWidth||360; var cw=w*zoom;
+    var dpr=Math.min(window.devicePixelRatio||1,3);
+    cv.width=cw*dpr; cv.height=cw*IH/IW*dpr; cv.style.width=cw+'px'; cv.style.height=(cw*IH/IW)+'px';
+  }
+  function sprocket(c,a,teeth){
+    ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(a); ctx.fillStyle='#fbbf24';
+    for(var i=0;i<teeth;i++){ var t=i/teeth*6.2832; ctx.beginPath(); ctx.arc(Math.cos(t)*c.r,Math.sin(t)*c.r,1.9,0,6.2832); ctx.fill(); }
+    ctx.restore();
+  }
+  function chain(){
+    ctx.save(); ctx.strokeStyle='#fbbf24'; ctx.lineWidth=3; ctx.lineCap='round'; ctx.setLineDash([6,5]); ctx.lineDashOffset=-dash;
+    ctx.beginPath(); ctx.moveTo(RSP.x,RSP.y-RSP.r); ctx.lineTo(FSP.x,FSP.y-FSP.r);
+    ctx.moveTo(FSP.x,FSP.y+FSP.r); ctx.lineTo(RSP.x,RSP.y+RSP.r); ctx.stroke(); ctx.restore();
+  }
+  function brakeFX(p){
+    ctx.save(); ctx.lineWidth=3.2;
+    ctx.strokeStyle='rgba(239,68,68,'+(0.55+0.45*p)+')';
+    ctx.beginPath(); ctx.ellipse(ROT_F.x,ROT_F.y,ROT_F.r,ROT_F.ry,0,0,6.2832); ctx.stroke();
+    ctx.beginPath(); ctx.arc(ROT_R.x,ROT_R.y,ROT_R.r,0,6.2832); ctx.stroke();
+    var pts=[[364,208],[110,200]];
+    for(var i=0;i<2;i++){ var g=ctx.createRadialGradient(pts[i][0],pts[i][1],1,pts[i][0],pts[i][1],17);
+      g.addColorStop(0,'rgba(255,90,60,'+(0.95*p)+')'); g.addColorStop(1,'rgba(239,68,68,0)'); ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(pts[i][0],pts[i][1],17,0,6.2832); ctx.fill(); }
+    ctx.restore();
+  }
+  function enginePulse(t){
+    var p=0.5+0.5*Math.sin(t/110);
+    ctx.save(); var g=ctx.createRadialGradient(250,190,2,250,190,34);
+    g.addColorStop(0,'rgba(251,146,60,'+(0.42*p)+')'); g.addColorStop(1,'rgba(251,146,60,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(250,190,34,0,6.2832); ctx.fill(); ctx.restore();
+  }
+  function smoke(dt){
+    puffT+=dt*(braking?0.4:1);
+    if(puffT>0.16){ puffT=0; puffs.push({x:96,y:166,vx:-16-Math.random()*10,vy:-12-Math.random()*8,r:2.5,a:0.5}); }
+    ctx.save();
+    for(var i=puffs.length-1;i>=0;i--){ var q=puffs[i]; q.x+=q.vx*dt; q.y+=q.vy*dt; q.r+=7*dt; q.a-=0.42*dt;
+      if(q.a<=0){ puffs.splice(i,1); continue; }
+      ctx.fillStyle='rgba(200,205,215,'+q.a+')'; ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,6.2832); ctx.fill(); }
+    ctx.restore();
+  }
+  function roadFX(){
+    ctx.save(); ctx.strokeStyle='rgba(230,235,245,.55)'; ctx.lineWidth=2; ctx.lineCap='round'; ctx.setLineDash([22,26]); ctx.lineDashOffset=road;
+    ctx.beginPath(); ctx.moveTo(0,288); ctx.lineTo(IW,288); ctx.stroke(); ctx.restore();
+  }
+  function paint(t,dt){
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+    var s=cv.width/IW; var bob=Math.sin((t||0)/(braking?260:120))*(braking?1.2:0.7);
+    ctx.setTransform(s,0,0,s,0,0);
+    roadFX();
+    ctx.translate(0,bob);
+    ctx.drawImage(img,0,0,IW,IH);
+    if(wR&&wF){
+      wheel(wR,REAR,RPOLY); wheel(wF,FRONT,FPOLY);
+      sprocket(RSP,ang*1.1,18); sprocket(FSP,ang*3,9);
+      chain(); enginePulse(t||0); smoke(dt||0.016);
+      if(braking) brakeFX(0.6+0.4*Math.sin((t||0)/80));
+    }
+  }
+  function tick(t){
+    var dt=Math.min((t-lastT)/1000||0,0.05); lastT=t;
+    var target=braking?0:1.6; spd+=(target-spd)*(braking?dt*4.5:dt*1.2);
+    ang+=spd*dt; dash+=spd*dt*12; road+=spd*dt*60;
+    paint(t,dt); requestAnimationFrame(tick);
+  }
+  img.onload=function(){ wR=mk(REAR); wF=mk(FRONT); size(); paint(0,0.016); requestAnimationFrame(function(t){lastT=t;requestAnimationFrame(tick);}); };
+  window.addEventListener('resize',function(){size();});
+  var bb=$('brake-btn');
+  function setBrake(on){ braking=on; bb.classList.toggle('on',on); bb.textContent=on?T[LANG].brakeOn:T[LANG].brakeBtn; }
+  bb.addEventListener('pointerdown',function(e){e.preventDefault();setBrake(true);});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){bb.addEventListener(ev,function(){setBrake(false);});});
+  var zb=$('zoom-btn');
+  function zl(){ zb.textContent = zoom>1 ? (LANG==='te'?'\uD83D\uDD0D చిన్నది (పూర్తి బైక్)':'\uD83D\uDD0D Smaller (whole bike)') : (LANG==='te'?'\uD83D\uDD0D బైక్ మరింత పెద్దది చేయండి':'\uD83D\uDD0D Make the bike bigger'); }
+  zb.addEventListener('click',function(){ zoom=(zoom>1)?1:1.7; size(); var sc=$('livescroll'); sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; zl(); });
+  $('lang-btn').addEventListener('click',function(){ setTimeout(zl,0); });
+  zl();
+  window.LiveBike={ step:function(a){ang+=a;dash+=a*12;road+=a*60;paint(1000,0.016);}, brake:setBrake, zoom:function(z){zoom=z;size();var sc=$('livescroll');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;zl();} };
+})();
+</script>
+<script>
+/* ---------- Engine tab: crisp vector engine (drawn in code) + real cutaway frames ---------- */
+(function(){
+  var cv=$('cutcv'), vc=$('vecv'); if(!cv||!vc) return; var ctx=cv.getContext('2d'), vx=vc.getContext('2d');
+  var FW=308, FH=668, COLS=8, N=48, phi=0, last=0, W=360, H=434;
+  var sheet=new Image(); sheet.src='img/cutaway-sheet.webp';
+  var TX={te:{title:'ఇంజిన్ ఎలా పని చేస్తుంది (స్పష్టమైన వెక్టర్ చిత్రం)',real:'నిజమైన ఇంజిన్ కట్‌అవే ఫ్రేమ్‌లు',sim:'సరళమైన 3D నమూనా (రెండవ వీక్షణ)',
+      vnote:'ఇది నేను కోడ్‌తో గీసిన స్పష్టమైన స్కీమాటిక్ చిత్రం (ఫోటో కాదు) — ఒక సిలిండర్ 4-స్ట్రోక్ ఇంజిన్. ఎంత జూమ్ చేసినా స్పష్టంగా ఉంటుంది. కింద ఉన్న ప్లే/పాజ్, వేగం స్లైడర్ దీన్ని నియంత్రిస్తాయి.',
+      note:'ఇవి యాప్‌లోని అసలు ఇంజిన్ కట్‌అవే యానిమేషన్ ఫ్రేమ్‌లు (రంగుల సాంకేతిక చిత్రం, ఫోటో కాదు). మూల చిత్రం తక్కువ రిజల్యూషన్ కాబట్టి కొంచెం మెత్తగా కనిపిస్తుంది.',
+      L:['ప్రవేశ కవాటం','ఉద్గార కవాటం','స్పార్క్ ప్లగ్','క్యామ్ షాఫ్ట్','పిస్టన్','కనెక్టింగ్ రాడ్','క్రాంక్ షాఫ్ట్','ఆయిల్ సంప్','సిలిండర్']},
+    en:{title:'How the engine works (crisp vector drawing)',real:'Real engine cutaway frames',sim:'Simple 3D model (secondary view)',
+      vnote:'This is a crisp schematic I drew in code (not a photo) of a single-cylinder 4-stroke engine. It stays sharp at any zoom. The play/pause button and speed slider below control it.',
+      note:'These are the frames of the app\u2019s own real engine cutaway animation (a colour-coded technical illustration, not a photo). The source image is low resolution, so it looks a little soft.',
+      L:['Intake valve','Exhaust valve','Spark plug','Camshaft','Piston','Connecting rod','Crankshaft','Oil sump','Cylinder']}};
+  function labels(){ var L=TX[LANG]; $('cut-title').textContent=L.title; $('real-title').textContent=L.real; $('sim-title').textContent=L.sim; $('vec-note').textContent=L.vnote; $('cut-note').textContent=L.note; }
+  function stroke(){
+    var k=Math.min(3,Math.floor(phi/180)); var s=T[LANG].strokes[k];
+    $('cut-pill').textContent=String(k+1); $('cut-pill').className='strokepill st'+k;
+    $('cut-name').textContent=s.n; $('cut-desc').textContent=s.d;
+  }
+  function drawReal(){ var i=Math.floor(phi/15)%N; ctx.clearRect(0,0,FW,FH); ctx.drawImage(sheet,(i%COLS)*FW,Math.floor(i/COLS)*FH,FW,FH,0,0,FW,FH); }
+  function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+  function drawVec(){
+    var cssW=vc.clientWidth; if(!cssW) return;
+    var dpr=Math.min(window.devicePixelRatio||1,3), pw=Math.round(cssW*dpr), ph=Math.round(cssW*H/W*dpr);
+    if(vc.width!==pw||vc.height!==ph){ vc.width=pw; vc.height=ph; vc.style.height=(cssW*H/W)+'px'; }
+    var g=vx; g.setTransform(pw/W,0,0,pw/W,0,0); g.clearRect(0,0,W,H);
+    var cx=180, R=34, Lr=110, cy=284;
+    var th=(phi%360)*Math.PI/180, k=Math.min(3,Math.floor(phi/180));
+    var pinY=cy-(R*Math.cos(th)+Math.sqrt(Lr*Lr-Math.pow(R*Math.sin(th),2)));
+    var pTop=pinY-22, cpx=cx+R*Math.sin(th), cpy=cy-R*Math.cos(th);
+    var liftI=(phi<180)?Math.sin(Math.PI*phi/180):0, liftE=(phi>=540)?Math.sin(Math.PI*(phi-540)/180):0;
+    g.lineJoin='round'; g.lineCap='round'; g.save(); g.translate(0,24);
+    // block (cutaway)
+    g.fillStyle='#b9c0cc'; g.strokeStyle='#2b3345'; g.lineWidth=2;
+    rr(g,112,106,136,140,6); g.fill(); g.stroke();            // cylinder block
+    rr(g,92,238,176,118,22); g.fill(); g.stroke();            // crankcase
+    g.fillStyle='#aab2c0'; rr(g,118,30,124,82,8); g.fill(); g.stroke(); // head
+    for(var i=0;i<7;i++){ g.beginPath(); g.moveTo(120+i*20,106); g.lineTo(120+i*20,118); g.strokeStyle='#8a93a3'; g.lineWidth=1.5; g.stroke(); }
+    g.strokeStyle='#2b3345'; g.lineWidth=2;
+    // intake and exhaust ports
+    g.fillStyle='#e8ecf3'; rr(g,56,62,86,22,8); g.fill(); g.stroke(); rr(g,218,62,86,22,8); g.fill(); g.stroke();
+    // bore, chamber, crank cavity
+    g.fillStyle='#ffffff'; g.fillRect(132,110,96,130); rr(g,102,244,156,100,18); g.fill(); g.stroke();
+    g.strokeStyle='#2b3345'; g.beginPath(); g.moveTo(132,110); g.lineTo(132,240); g.moveTo(228,110); g.lineTo(228,240); g.stroke();
+    // oil sump
+    g.fillStyle='#e8c97a'; rr(g,102,338,156,34,10); g.fill(); g.strokeStyle='#2b3345'; g.stroke();
+    g.strokeStyle='#6b7488'; g.lineWidth=1.6; for(var f=0;f<9;f++){ g.beginPath(); g.moveTo(112+f*17,372); g.lineTo(112+f*17,382); g.stroke(); }
+    // gas in chamber
+    var gy=118, gh=Math.max(0,pTop-gy);
+    var grad=g.createLinearGradient(0,gy,0,pTop); var a0,c0,c1;
+    if(k===0){ c0='rgba(90,160,255,.55)'; c1='rgba(90,160,255,.25)'; }
+    else if(k===1){ var q=(phi-180)/180; c0='rgba(30,70,200,'+(0.45+0.4*q)+')'; c1='rgba(60,100,230,'+(0.3+0.4*q)+')'; }
+    else if(k===2){ var q2=(phi-360)/180; c0='rgba(255,'+Math.round(210-130*q2)+',40,'+(0.9-0.4*q2)+')'; c1='rgba(255,120,30,'+(0.7-0.3*q2)+')'; }
+    else { c0='rgba(120,125,135,.55)'; c1='rgba(150,155,165,.35)'; }
+    grad.addColorStop(0,c0); grad.addColorStop(1,c1); g.fillStyle=grad; g.fillRect(133,gy,94,gh);
+    // spark
+    if(phi>=356&&phi<378){ var s=1-Math.abs(phi-366)/12; if(s>0){ g.fillStyle='rgba(255,250,200,'+Math.min(1,s)+')'; g.beginPath(); g.arc(cx,118,12*s+4,0,6.2832); g.fill(); g.strokeStyle='rgba(255,230,80,'+s+')'; g.lineWidth=2.5; for(var r=0;r<8;r++){ var an=r*Math.PI/4; g.beginPath(); g.moveTo(cx+Math.cos(an)*8,118+Math.sin(an)*8); g.lineTo(cx+Math.cos(an)*(16+10*s),118+Math.sin(an)*(16+10*s)); g.stroke(); } } }
+    // flow arrows
+    function arrow(x,y,dx,col){ g.fillStyle=col; g.beginPath(); g.moveTo(x,y-5); g.lineTo(x+dx*11,y); g.lineTo(x,y+5); g.closePath(); g.fill(); }
+    if(k===0){ var o=((phi/12)%1)*22; for(var a1=0;a1<3;a1++){ arrow(66+((o+a1*22)%66),73,1,'rgba(40,110,255,.9)'); } }
+    if(k===3){ var o2=((phi/12)%1)*22; for(var a2=0;a2<3;a2++){ arrow(228+((o2+a2*22)%66),73,1,'rgba(90,95,105,.95)'); } }
+    // spark plug
+    g.fillStyle='#e9eef6'; rr(g,cx-6,10,12,34,3); g.fill(); g.strokeStyle='#2b3345'; g.lineWidth=1.6; g.stroke();
+    g.fillStyle='#6b7488'; g.fillRect(cx-8,42,16,12); g.fillStyle='#2b3345'; g.fillRect(cx-1.5,54,3,56);
+    // valves
+    function valve(x,lift){ var vy=110+lift*9;
+      g.strokeStyle='#2b3345'; g.lineWidth=2; g.fillStyle='#d9de6a';
+      g.fillRect(x-1.8,36,3.6,vy-36); g.strokeRect(x-1.8,36,3.6,vy-36);
+      g.fillStyle='#8da0b8'; g.beginPath(); g.moveTo(x-13,vy); g.lineTo(x+13,vy); g.lineTo(x+4,vy+6); g.lineTo(x-4,vy+6); g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle='#4a5468'; g.lineWidth=1.8; for(var z=0;z<5;z++){ var yy=50+z*7-lift*2; g.beginPath(); g.moveTo(x-7,yy); g.lineTo(x+7,yy+3); g.stroke(); }
+    }
+    valve(cx-28,liftI); valve(cx+28,liftE);
+    // camshafts
+    function cam(x,phase){ var ang=(phi-phase)*Math.PI/360; g.save(); g.translate(x,26); g.rotate(ang+Math.PI/2);
+      g.fillStyle='#6b7488'; g.beginPath(); g.arc(0,0,8,0,6.2832); g.fill(); g.fillStyle='#4a5468'; g.beginPath(); g.ellipse(7,0,10,6,0,0,6.2832); g.fill(); g.strokeStyle='#2b3345'; g.lineWidth=1.5; g.stroke(); g.restore(); }
+    cam(cx-28,90); cam(cx+28,630);
+    // crank web + counterweight
+    g.save(); g.translate(cx,cy); g.rotate(th);
+    g.fillStyle='#8f98a8'; g.strokeStyle='#2b3345'; g.lineWidth=2; g.beginPath(); g.arc(0,0,44,Math.PI*0.05,Math.PI*0.95); g.lineTo(0,0); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle='#707a8c'; g.beginPath(); g.arc(0,0,12,0,6.2832); g.fill(); g.stroke(); g.restore();
+    // connecting rod
+    var dx=cpx-cx, dy=cpy-pinY, len=Math.sqrt(dx*dx+dy*dy), nx=-dy/len, ny=dx/len;
+    g.fillStyle='#c4d65a'; g.strokeStyle='#2b3345'; g.lineWidth=2;
+    g.beginPath(); g.moveTo(cx+nx*7,pinY+ny*7); g.lineTo(cpx+nx*10,cpy+ny*10); g.lineTo(cpx-nx*10,cpy-ny*10); g.lineTo(cx-nx*7,pinY-ny*7); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle='#d9e57a'; g.beginPath(); g.arc(cpx,cpy,13,0,6.2832); g.fill(); g.stroke();
+    g.fillStyle='#7a8496'; g.beginPath(); g.arc(cpx,cpy,5,0,6.2832); g.fill();
+    // piston
+    g.fillStyle='#e6eaf1'; rr(g,134,pTop,92,42,5); g.fill(); g.stroke();
+    g.strokeStyle='#6b7488'; g.lineWidth=1.8; for(var rg=0;rg<3;rg++){ g.beginPath(); g.moveTo(135,pTop+7+rg*6); g.lineTo(225,pTop+7+rg*6); g.stroke(); }
+    g.fillStyle='#9aa4b6'; g.strokeStyle='#2b3345'; g.lineWidth=2; g.beginPath(); g.arc(cx,pinY,8,0,6.2832); g.fill(); g.stroke();
+    // main journal
+    g.fillStyle='#4a5468'; g.beginPath(); g.arc(cx,cy,5,0,6.2832); g.fill();
+    g.restore();
+    var L=TX[LANG].L; g.font='800 13px "Noto Sans Telugu","Noto Sans",system-ui,sans-serif'; g.textBaseline='middle';
+    function lab(txt,px,py,ty,side){ var w=g.measureText(txt).width; var tx=(side==='l')?6:354; var sx=(side==='l')?tx+w+6:tx-w-6;
+      g.strokeStyle='#ffb84d'; g.lineWidth=1.8; g.beginPath(); g.moveTo(sx,ty); g.lineTo(px,py); g.stroke();
+      g.fillStyle='#ffb84d'; g.beginPath(); g.arc(px,py,3.4,0,6.2832); g.fill();
+      g.fillStyle='#fff'; g.textAlign=(side==='l')?'left':'right'; g.fillText(txt,tx,ty); }
+    var Y=24;
+    lab(L[0],cx-28,70+Y,18,'l'); lab(L[3],cx+28,24+Y,18,'r'); lab(L[1],cx+28,72+Y,70,'r');
+    g.textAlign='center'; g.fillStyle='#fff'; g.fillText(L[2],cx,10); g.strokeStyle='#ffb84d'; g.lineWidth=1.8; g.beginPath(); g.moveTo(cx,19); g.lineTo(cx,10+24+8); g.stroke();
+    lab(L[8],122,205+Y,150,'l');
+    lab(L[4],140,pTop+20+Y,250,'l');
+    lab(L[5],(cx+cpx)/2,(pinY+cpy)/2+Y,250,'r');
+    lab(L[6],cx-30,cy+Y,330,'l');
+    lab(L[7],140,358+Y,420,'l');
+    g.textAlign='left';
+  }
+  function tick(t){
+    var dt=Math.min((t-last)/1000||0,0.1); last=t;
+    var run=(typeof playing==='undefined')?true:playing; var sp=(typeof speedF==='undefined')?1:speedF;
+    if(run && $('sec-engine').classList.contains('on')){ phi=(phi+dt*100*sp)%720; }
+    if($('sec-engine').classList.contains('on')){ drawVec(); drawReal(); stroke(); }
+    requestAnimationFrame(tick);
+  }
+  sheet.onload=function(){ labels(); requestAnimationFrame(function(t){last=t;requestAnimationFrame(tick);}); };
+  $('lang-btn').addEventListener('click',function(){ setTimeout(function(){labels();stroke();},0); });
+  labels();
+  window.Cutaway={ at:function(p){phi=p%720;drawVec();drawReal();stroke();} };
+})();
+</script>
+<script>
+/* ---------- Assemble: how a bike (then a car) is built, step by step, on the real photos ---------- */
+(function(){
+  var cv=$('asmcv'); if(!cv) return; var ctx=cv.getContext('2d');
+  var DATA={
+   bike:{img:'img/bike-hd.webp',W:472,H:300,steps:[
+    {n:{te:'ఫ్రేమ్, స్వింగ్‌ఆర్మ్',en:'Frame and swingarm'},d:{te:'బైక్ ఎముకల గూడు. మిగతా భాగాలన్నీ దీనికే బిగిస్తారు.',en:'The skeleton of the bike. Every other part bolts to it.'},e:[[235,152,48,30],[140,198,56,24]],ph:null},
+    {n:{te:'ఇంజిన్, ఎగ్జాస్ట్',en:'Engine and exhaust'},d:{te:'ఇంజిన్‌ను ఫ్రేమ్‌లో బిగిస్తారు, తర్వాత ఎగ్జాస్ట్ పైప్ అమరుస్తారు.',en:'The engine is bolted into the frame, then the exhaust pipe is fitted.'},e:[[255,190,50,48],[150,212,62,44]],ph:'engine'},
+    {n:{te:'వెనుక చక్రం, టైరు',en:'Rear wheel and tyre'},d:{te:'స్వింగ్‌ఆర్మ్ ఆక్సిల్‌కు బిగించి టైట్ చేస్తారు.',en:'Fitted on the swingarm axle and tightened.'},e:[[90,213,64,66]],ph:'tyre'},
+    {n:{te:'ముందు ఫోర్క్, చక్రం',en:'Front fork and wheel'},d:{te:'ఫోర్క్ ముందు చక్రాన్ని పట్టుకుని గుంతల షాక్ తగ్గిస్తుంది.',en:'The fork holds the front wheel and absorbs bumps.'},e:[[372,155,62,92],[390,222,72,68]],ph:null},
+    {n:{te:'చైన్, స్ప్రాకెట్లు',en:'Chain and sprockets'},d:{te:'ఇంజిన్ శక్తిని చైన్ వెనుక చక్రానికి చేరుస్తుంది.',en:'The chain carries engine power to the rear wheel.'},e:[[160,218,80,24]],ph:'chain'},
+    {n:{te:'బ్రేకులు',en:'Brakes'},d:{te:'రెండు చక్రాలకు డిస్క్, కాలిపర్, ప్యాడ్లు.',en:'Disc, caliper and pads on both wheels.'},e:[[390,221,36,34],[89,215,30,30]],ph:'brake'},
+    {n:{te:'పెట్రోల్ ట్యాంక్, సీటు',en:'Fuel tank and seat'},d:{te:'ట్యాంక్ ఫ్రేమ్ పైన, దాని వెనుక సీటు.',en:'The tank goes on top of the frame, the seat behind it.'},e:[[290,105,80,40],[160,120,62,24]],ph:null},
+    {n:{te:'లైట్లు, బ్యాటరీ',en:'Lights and battery'},d:{te:'వైరింగ్, హెడ్‌లైట్, టెయిల్ లైట్, బ్యాటరీ.',en:'Wiring, headlight, tail light and battery.'},e:[[425,100,34,34],[38,138,26,30],[215,175,30,24]],ph:'battery'},
+    {n:{te:'బైక్ పూర్తి',en:'Bike complete'},d:{te:'మొదటి రైడ్ ముందు టైరు ప్రెషర్, చైన్ స్లాక్, బ్రేక్ పరీక్ష చేయాలి.',en:'Before the first ride: check tyre pressure, chain slack and brakes.'},e:null,ph:null}]},
+   car:{img:'img/car-hd.webp',W:480,H:220,steps:[
+    {n:{te:'చాసిస్, బాడీ షెల్',en:'Chassis and body shell'},d:{te:'బాడీ, ఫ్లోర్ కలిసి కారు పునాది.',en:'The body and floor form the base of the car.'},e:[[240,105,225,62]],ph:null},
+    {n:{te:'ఇంజిన్ బే',en:'Engine bay'},d:{te:'ఇంజిన్, గేర్‌బాక్స్ ముందు హుడ్ కింద ఉంటాయి.',en:'The engine and gearbox sit at the front under the hood.'},e:[[70,100,72,46]],ph:'engine'},
+    {n:{te:'చక్రాలు, టైర్లు',en:'Wheels and tyres'},d:{te:'నాలుగు చక్రాలకు టైర్లు, నట్లు బిగిస్తారు.',en:'Tyres are mounted on the wheels and the wheel nuts tightened.'},e:[[102,167,42,42],[405,167,42,42]],ph:'tyre'},
+    {n:{te:'బ్రేకులు, సస్పెన్షన్',en:'Brakes and suspension'},d:{te:'చక్రాల వెనుక బ్రేక్ డిస్క్, సస్పెన్షన్.',en:'Brake discs and suspension sit behind the wheels.'},e:[[102,167,30,30],[405,167,30,30],[102,132,34,20],[405,132,34,20]],ph:'brake'},
+    {n:{te:'తలుపులు, అద్దాలు',en:'Doors and glass'},d:{te:'తలుపులు, కిటికీ అద్దాలు బిగిస్తారు.',en:'The doors and window glass are fitted.'},e:[[255,75,112,42]],ph:null},
+    {n:{te:'లైట్లు, బ్యాటరీ',en:'Lights, battery and wiring'},d:{te:'హెడ్‌లైట్లు, టెయిల్ లైట్లు, వైరింగ్, బ్యాటరీ.',en:'Headlights, tail lights, wiring and battery.'},e:[[45,100,32,24],[448,85,28,26]],ph:'battery'},
+    {n:{te:'కారు పూర్తి',en:'Car complete'},d:{te:'చివరి పరీక్షలు: ద్రవాలు, టైరు ప్రెషర్, బ్రేకులు, లైట్లు.',en:'Final checks: fluids, tyre pressure, brakes, lights.'},e:null,ph:null}]}
+  };
+  var AT={te:{title:'బైక్ ఎలా తయారవుతుంది — దశలవారీ',bike:'🏍 బైక్',car:'🚗 కారు',carLock:'🚗 కారు (ముందు బైక్ పూర్తి చేయండి)',play:'▶ ఆటో',pause:'⏸',short:'🔧 బైక్ ఎలా తయారవుతుందో చూడండి',
+      real:'యాప్‌లోని నిజమైన ఫోటో',crop:'బైక్/కారు ఫోటో నుండి కత్తిరించిన భాగం — ఈ భాగానికి వేరే నిజమైన ఫోటో లేదు',
+      note:'ఇది నేర్చుకోవడానికి క్రమం మాత్రమే: ఒకే నిజమైన ఫోటోలో భాగాలు ఒక్కొక్కటిగా కనిపిస్తాయి. నిజమైన ఫ్యాక్టరీలు, మోడళ్లలో క్రమం కొంచెం మారుతుంది. కారు కోసం ప్రత్యేక కారు-భాగాల ఫోటోలు యాప్‌లో లేవు; ఇంజిన్, టైరు, బ్రేక్, బ్యాటరీ ఫోటోలు సాధారణ ఉదాహరణలు.'},
+    en:{title:'How a bike is built — step by step',bike:'🏍 Bike',car:'🚗 Car',carLock:'🚗 Car (finish the bike first)',play:'▶ Auto',pause:'⏸',short:'🔧 See how a bike is built',
+      real:'Real photo from the app',crop:'Crop from the bike/car photo — no separate real photo exists for this part',
+      note:'This is a learning order only: the parts appear one by one on a single real photo. Real factories and models differ a little. The app has no car-specific part photos; the engine, tyre, brake and battery photos are general examples.'}};
+  var imgs={}, parts={}, mode='bike', cur=0, t0=0, auto=null, bikeDone=false, tcv=document.createElement('canvas'), mcv=document.createElement('canvas');
+  Object.keys(DATA).forEach(function(k){ var i=new Image(); i.src=DATA[k].img; imgs[k]=i; });
+  ['engine','tyre','fork','chain','brake','battery'].forEach(function(n){ var i=new Image(); i.src='img/'+n+'.jpg'; parts[n]=i; });
+  function D(){ return DATA[mode]; }
+  function size(){ var w=cv.parentElement.clientWidth; if(!w) return false; var dpr=Math.min(window.devicePixelRatio||1,3);
+    var pw=Math.round(w*dpr), ph=Math.round(w*D().H/D().W*dpr);
+    if(cv.width!==pw||cv.height!==ph){ cv.width=pw; cv.height=ph; tcv.width=pw; tcv.height=ph; mcv.width=pw; mcv.height=ph; cv.style.height=(w*D().H/D().W)+'px'; } return true; }
+  function ell(g,e,p){ g.save(); g.translate(e[0],e[1]); g.scale(e[2]*p,e[3]*p); var gr=g.createRadialGradient(0,0,0,0,0,1); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(0.62,'rgba(255,255,255,1)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gr; g.beginPath(); g.arc(0,0,1,0,6.2832); g.fill(); g.restore(); }
+  function ease(x){ return x<0?0:x>1?1:1-Math.pow(1-x,3); }
+  function paint(now){
+    if(!size()) return; var d=D(), im=imgs[mode]; if(!im.complete||!im.naturalWidth) return;
+    var s=cv.width/d.W, steps=d.steps, last=steps.length-1, p=ease((now-t0)/900);
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+    // silhouette
+    tcv.getContext('2d').setTransform(1,0,0,1,0,0);
+    var g=tcv.getContext('2d'); g.clearRect(0,0,tcv.width,tcv.height); g.globalCompositeOperation='source-over'; g.drawImage(im,0,0,tcv.width,tcv.height); g.globalCompositeOperation='source-in'; g.fillStyle='#1c2845'; g.fillRect(0,0,tcv.width,tcv.height); g.globalCompositeOperation='source-over';
+    ctx.drawImage(tcv,0,0); ctx.globalAlpha=0.34; ctx.drawImage(im,0,0,cv.width,cv.height); ctx.globalAlpha=1;
+    // mask of revealed regions
+    var m=mcv.getContext('2d'); m.setTransform(1,0,0,1,0,0); m.clearRect(0,0,mcv.width,mcv.height); m.setTransform(s,0,0,s,0,0);
+    for(var i=0;i<=cur;i++){ var st=steps[i], pp=(i<cur)?1:p;
+      if(st.e) st.e.forEach(function(e){ ell(m,e,pp); }); else { m.fillStyle='rgba(255,255,255,'+pp+')'; m.fillRect(0,0,d.W,d.H); } }
+    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,tcv.width,tcv.height); g.globalCompositeOperation='source-over'; g.drawImage(im,0,0,tcv.width,tcv.height);
+    g.globalCompositeOperation='destination-in'; g.drawImage(mcv,0,0); g.globalCompositeOperation='source-over';
+    ctx.drawImage(tcv,0,0);
+    // current step highlight + flying part photo
+    ctx.setTransform(s,0,0,s,0,0); var cs=steps[cur];
+    if(cs.e){ var pulse=0.5+0.5*Math.sin(now/220); ctx.save(); ctx.strokeStyle='rgba(249,115,22,'+(0.55+0.45*pulse)+')'; ctx.lineWidth=2.4; ctx.setLineDash([6,4]);
+      cs.e.forEach(function(e){ ctx.beginPath(); ctx.ellipse(e[0],e[1],e[2]*0.95,e[3]*0.95,0,0,6.2832); ctx.stroke(); }); ctx.restore();
+      if(mode==='bike' && cs.ph && parts[cs.ph].complete && p<1){ var e0=cs.e[0], x=30+(e0[0]-30)*p, y=24+(e0[1]-24)*p, r=24*(1-0.35*p); ctx.save(); ctx.globalAlpha=1-Math.max(0,(p-0.8)/0.2); ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.clip(); var pi=parts[cs.ph]; var q=Math.min(pi.naturalWidth,pi.naturalHeight); ctx.drawImage(pi,(pi.naturalWidth-q)/2,(pi.naturalHeight-q)/2,q,q,x-r,y-r,2*r,2*r); ctx.restore(); ctx.save(); ctx.globalAlpha=1-Math.max(0,(p-0.8)/0.2); ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.stroke(); ctx.restore(); } }
+  }
+
+  var CN={te:{brake:['కాలిపర్','బ్రేక్ ప్యాడ్లు','హబ్','డిస్క్ (రోటర్)'],engine:['స్పార్క్ ప్లగ్','సిలిండర్ హెడ్','పిస్టన్','క్రాంక్ షాఫ్ట్','ఆయిల్ సంప్'],tyre:['ట్రెడ్','సైడ్‌వాల్','రిమ్ (అల్లాయ్)','వీల్ నట్లు'],battery:['పాజిటివ్ టెర్మినల్ (+)','నెగటివ్ టెర్మినల్ (−)','సెల్ క్యాప్లు','బ్యాటరీ కేసింగ్ (12V)'],
+      cap:'కారు కోసం నేను గీసిన సరళ వెక్టర్ చిత్రం (ఫోటో కాదు). యాప్‌లో కారు భాగాల నిజమైన ఫోటోలు లేవు.',
+      carnote:'ఇది నేర్చుకోవడానికి క్రమం మాత్రమే: కారు ఫోటోలో భాగాలు ఒక్కొక్కటిగా కనిపిస్తాయి. భాగాల చిత్రాలు నేను గీసిన సరళ వెక్టర్ చిత్రాలు (కారు భాగాల నిజమైన ఫోటోలు యాప్‌లో లేవు). నిజమైన కార్లలో అమరిక మోడల్ బట్టి మారుతుంది.'},
+    en:{brake:['Caliper','Brake pads','Hub','Disc (rotor)'],engine:['Spark plug','Cylinder head','Piston','Crankshaft','Oil sump'],tyre:['Tread','Sidewall','Rim (alloy wheel)','Wheel nuts'],battery:['Positive terminal (+)','Negative terminal (−)','Cell caps','Battery case (12V)'],
+      cap:'A simple vector drawing I made for the car (not a photo). The app has no real car part photos.',
+      carnote:'This is a learning order only: the parts appear one by one on the car photo. The part pictures are simple vector drawings I made (the app has no real car part photos). Real cars differ by model.'}};
+  function carArt(g,kind){
+    var L=CN[LANG][kind]; g.fillStyle='#0e1730'; g.fillRect(0,0,320,200); g.lineJoin='round'; g.lineCap='round';
+    g.font='800 11.5px "Noto Sans Telugu","Noto Sans",system-ui,sans-serif'; g.textBaseline='middle'; g.textAlign='left';
+    function lab(t,tx,ty,px,py){ g.strokeStyle='#ffb84d'; g.lineWidth=1.3; g.beginPath(); g.moveTo(tx-4,ty); g.lineTo(px,py); g.stroke(); g.fillStyle='#ffb84d'; g.beginPath(); g.arc(px,py,2.6,0,6.2832); g.fill(); g.fillStyle='#fff'; g.fillText(t,tx,ty); }
+    function circ(x,y,r,f,s,lw){ g.beginPath(); g.arc(x,y,r,0,6.2832); if(f){g.fillStyle=f;g.fill();} if(s){g.strokeStyle=s;g.lineWidth=lw||1;g.stroke();} }
+    if(kind==='brake'){
+      var cx=104, cy=100; var gr=g.createRadialGradient(cx-20,cy-20,10,cx,cy,86); gr.addColorStop(0,'#dfe3ea'); gr.addColorStop(1,'#8a92a1');
+      circ(cx,cy,86,gr,'#3a4252',2); circ(cx,cy,60,null,'rgba(40,46,58,.55)',1);
+      for(var i=0;i<24;i++){ var a=i/24*6.2832; circ(cx+Math.cos(a)*72,cy+Math.sin(a)*72,3,'#2b3342'); }
+      for(var j=0;j<18;j++){ var b=j/18*6.2832; g.strokeStyle='rgba(50,58,72,.6)'; g.lineWidth=2; g.beginPath(); g.moveTo(cx+Math.cos(b)*50,cy+Math.sin(b)*50); g.lineTo(cx+Math.cos(b+0.12)*62,cy+Math.sin(b+0.12)*62); g.stroke(); }
+      circ(cx,cy,38,'#5a6272','#2b3342',2);
+      for(var k=0;k<5;k++){ var c=k/5*6.2832-1.57; circ(cx+Math.cos(c)*24,cy+Math.sin(c)*24,5,'#e8ecf2','#2b3342',1.4); }
+      circ(cx,cy,11,'#2b3342');
+      g.save(); g.beginPath(); g.arc(cx,cy,98,-0.55,0.55); g.arc(cx,cy,56,0.55,-0.55,true); g.closePath(); g.fillStyle='#e0432d'; g.fill(); g.strokeStyle='#7a1d12'; g.lineWidth=2; g.stroke(); g.restore();
+      g.fillStyle='#1b1f27'; g.beginPath(); g.arc(cx,cy,84,-0.3,0.3); g.arc(cx,cy,64,0.3,-0.3,true); g.closePath(); g.fill();
+      circ(cx+Math.cos(-0.4)*90,cy+Math.sin(-0.4)*90,3.5,'#d8dde6','#4a1008',1); circ(cx+Math.cos(0.4)*90,cy+Math.sin(0.4)*90,3.5,'#d8dde6','#4a1008',1);
+      lab(L[0],214,26,cx+Math.cos(-0.45)*92,cy+Math.sin(-0.45)*92);
+      lab(L[1],214,64,cx+74,cy);
+      lab(L[2],214,104,cx+34,cy+20);
+      lab(L[3],214,148,cx+Math.cos(1.2)*76,cy+Math.sin(1.2)*76);
+    } else if(kind==='tyre'){
+      var tx=104, ty=100;
+      circ(tx,ty,90,'#14171c','#000',2);
+      for(var m=0;m<56;m++){ var q=m/56*6.2832; g.strokeStyle='#2c323d'; g.lineWidth=2.4; g.beginPath(); g.moveTo(tx+Math.cos(q)*81,ty+Math.sin(q)*81); g.lineTo(tx+Math.cos(q+0.06)*89,ty+Math.sin(q+0.06)*89); g.stroke(); }
+      circ(tx,ty,78,'#1d2128','#0a0c0f',1.5); circ(tx,ty,70,null,'#3a414d',1.4); circ(tx,ty,64,'#1a1d23');
+      var rg=g.createRadialGradient(tx-10,ty-10,5,tx,ty,60); rg.addColorStop(0,'#eef1f6'); rg.addColorStop(1,'#9ca5b3'); circ(tx,ty,58,rg,'#4a5260',2);
+      for(var s=0;s<5;s++){ var a0=s/5*6.2832+0.22, a1=(s+1)/5*6.2832-0.22; g.beginPath(); g.moveTo(tx+Math.cos(a0)*20,ty+Math.sin(a0)*20); g.lineTo(tx+Math.cos(a0)*52,ty+Math.sin(a0)*52); g.arc(tx,ty,52,a0,a1); g.lineTo(tx+Math.cos(a1)*20,ty+Math.sin(a1)*20); g.arc(tx,ty,20,a1,a0,true); g.closePath(); g.fillStyle='#1a1d23'; g.fill(); }
+      circ(tx,ty,22,'#b9c0cc','#4a5260',2); for(var n=0;n<5;n++){ var c2=n/5*6.2832-1.57; circ(tx+Math.cos(c2)*13,ty+Math.sin(c2)*13,3.6,'#59616f','#2b3342',1); }
+      circ(tx,ty,4,'#2b3342');
+      lab(L[0],214,26,tx+Math.cos(-0.7)*86,ty+Math.sin(-0.7)*86);
+      lab(L[1],214,66,tx+Math.cos(-0.1)*74,ty+Math.sin(-0.1)*74);
+      lab(L[2],214,108,tx+Math.cos(0.6)*44,ty+Math.sin(0.6)*44);
+      lab(L[3],214,152,tx+Math.cos(-1.57+0.0)*13+0,ty-13);
+    } else if(kind==='engine'){
+      g.fillStyle='#b9c0cc'; g.strokeStyle='#2b3345'; g.lineWidth=2;
+      g.fillRect(20,70,152,86); g.strokeRect(20,70,152,86);
+      g.fillStyle='#8f98a8'; g.fillRect(20,40,152,30); g.strokeRect(20,40,152,30);
+      g.fillStyle='#e8ecf3'; g.fillRect(4,48,16,14); g.strokeRect(4,48,16,14); g.fillStyle='#8f98a8'; g.fillRect(172,48,18,14); g.strokeRect(172,48,18,14);
+      for(var i2=0;i2<4;i2++){ var x0=26+i2*37; g.fillStyle='#fff'; g.fillRect(x0,72,31,70); g.strokeRect(x0,72,31,70);
+        g.fillStyle='#e8ecf3'; g.fillRect(x0+13,22,5,18); g.strokeRect(x0+13,22,5,18);
+        var py=(i2%3===0)?84:108; g.fillStyle='#e6eaf1'; g.fillRect(x0+2,py,27,15); g.strokeRect(x0+2,py,27,15);
+        var kx=x0+15, ky=160; g.strokeStyle='#8a9a2c'; g.lineWidth=5; g.beginPath(); g.moveTo(x0+15.5,py+8); g.lineTo(kx+((i2%2)?5:-5),ky-6); g.stroke(); g.strokeStyle='#2b3345'; g.lineWidth=2;
+        circ(kx+((i2%2)?5:-5),ky-6,5,'#d9e57a','#2b3345',1.5); }
+      g.strokeStyle='#6b7488'; g.lineWidth=4; g.beginPath(); g.moveTo(22,160); g.lineTo(170,160); g.stroke();
+      g.fillStyle='#e8c97a'; g.strokeStyle='#2b3345'; g.lineWidth=2; g.fillRect(28,168,138,22); g.strokeRect(28,168,138,22);
+      lab(L[0],206,22,26+3*37+15+2,28);
+      lab(L[1],206,56,150,52);
+      lab(L[2],206,96,150,92);
+      lab(L[3],206,138,150,160);
+      lab(L[4],206,180,150,180);
+    } else if(kind==='battery'){
+      g.save(); g.translate(0,-16); var gb=g.createLinearGradient(0,50,0,140); gb.addColorStop(0,'#3a5f96'); gb.addColorStop(1,'#223a63');
+      g.fillStyle=gb; g.strokeStyle='#0d1830'; g.lineWidth=2; rr2(g,62,52,196,82,8); g.fill(); g.stroke();
+      g.fillStyle='#1d3257'; rr2(g,62,52,196,16,6); g.fill(); g.stroke();
+      g.fillStyle='#9aa4b6'; g.fillRect(90,38,16,14); g.fillRect(214,38,16,14);
+      circ(98,34,11,'#d33a2c','#6d1710',2); circ(222,34,11,'#20242b','#000',2);
+      g.strokeStyle='#fff'; g.lineWidth=2.4; g.beginPath(); g.moveTo(92,34); g.lineTo(104,34); g.moveTo(98,28); g.lineTo(98,40); g.stroke(); g.beginPath(); g.moveTo(216,34); g.lineTo(228,34); g.stroke();
+      for(var cc2=0;cc2<6;cc2++){ circ(86+cc2*29,84,6,'#e8ecf3','#0d1830',1.4); }
+      g.fillStyle='#f4f6fa'; rr2(g,100,100,120,26,4); g.fill(); g.fillStyle='#16233f'; g.font='900 16px system-ui,sans-serif'; g.textAlign='center'; g.fillText('12V',160,113); g.textAlign='left';
+      g.restore(); g.font='800 11.5px "Noto Sans Telugu","Noto Sans",system-ui,sans-serif';
+      var sw=['#d33a2c','#20242b','#e8ecf3','#2c4a7a'];
+      for(var li=0;li<4;li++){ var ly=140+li*17; g.fillStyle=sw[li]; g.strokeStyle='#fff'; g.lineWidth=1; g.fillRect(40,ly-5,10,10); g.strokeRect(40,ly-5,10,10); g.fillStyle='#fff'; g.fillText(L[li],58,ly); }
+    }
+  }
+  function rr2(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+  function info(){
+    var d=D(), st=d.steps[cur], L=AT[LANG];
+    $('asm-title').textContent = (mode==='bike'? L.title : (LANG==='te'?'కారు ఎలా తయారవుతుంది — దశలవారీ':'How a car is built — step by step'));
+    $('asm-bike').textContent=L.bike; $('asm-car').textContent=bikeDone?L.car:L.carLock; $('asm-car').disabled=!bikeDone; $('asm-bike').className='asmm'+(mode==='bike'?' on':''); $('asm-car').className='asmm'+(mode==='car'?' on':'');
+    $('tabbtn-asm').textContent=(LANG==='te'?'తయారీ':'Assemble');
+    window.__asmPh=st.ph||(mode==='bike'&&cur===1?'engine':null);
+    $('asm-num').textContent=(cur+1)+'/'+d.steps.length; $('asm-name').textContent=st.n[LANG]; $('asm-text').textContent=st.d[LANG]; $('asm-note').textContent=(mode==='car'?CN[LANG].carnote:L.note);
+    $('asm-play').textContent=auto?L.pause:L.play;
+    var dots=$('asm-dots'); dots.innerHTML=''; d.steps.forEach(function(_,i){ var b=document.createElement('i'); b.className=i===cur?'on':(i<cur?'done':''); dots.appendChild(b); });
+    var ph=$('asm-photo'), cc=$('asm-crop');
+    if(st.ph && mode==='car'){ ph.style.display='none'; cc.style.display='block'; var gv=cc.getContext('2d'); gv.setTransform(3,0,0,3,0,0); carArt(gv,st.ph); $('asm-cap').textContent=CN[LANG].cap; }
+    else if(st.ph){ ph.style.display='block'; cc.style.display='none'; ph.src='img/'+st.ph+'.jpg'; $('asm-cap').textContent=L.real; }
+    else { ph.style.display='none'; cc.style.display='block'; var g=cc.getContext('2d'); g.setTransform(3,0,0,3,0,0); var im=imgs[mode], e=st.e?st.e[0]:[d.W/2,d.H/2,d.W/2,d.H/2];
+      g.fillStyle='#0e1730'; g.fillRect(0,0,320,200); if(im.complete&&im.naturalWidth){ var k=im.naturalWidth/d.W, sw=Math.min(d.W,e[2]*2.4), sh=Math.min(d.H,e[3]*2.4*1.0); var sx=Math.max(0,Math.min(d.W-sw,e[0]-sw/2)), sy=Math.max(0,Math.min(d.H-sh,e[1]-sh/2)); var sc=Math.min(320/sw,200/sh); g.drawImage(im,sx*k,sy*k,sw*k,sh*k,(320-sw*sc)/2,(200-sh*sc)/2,sw*sc,sh*sc); }
+      $('asm-cap').textContent=L.crop; }
+    if(st.n===undefined) return;
+    if(mode==='bike' && cur===d.steps.length-1 && !bikeDone){ bikeDone=true; $('asm-car').disabled=false; $('asm-car').textContent=L.car; }
+  }
+  function go(i){ var n=D().steps.length; cur=Math.max(0,Math.min(n-1,i)); t0=performance.now(); info(); if(window.__hp) window.__hp(auto?'r':'p'); if(cur===n-1&&auto) stopAuto(); }
+  function stopAuto(){ if(auto){ clearInterval(auto); auto=null; } $('asm-play').textContent=AT[LANG].play; }
+  function startAuto(){ if(cur>=D().steps.length-1) go(0); auto=setInterval(function(){ go(cur+1); },2600); $('asm-play').textContent=AT[LANG].pause; }
+  $('asm-next').addEventListener('click',function(){ stopAuto(); go(cur+1); });
+  $('asm-prev').addEventListener('click',function(){ stopAuto(); go(cur-1); });
+  $('asm-play').addEventListener('click',function(){ if(auto) stopAuto(); else startAuto(); });
+  $('asm-bike').addEventListener('click',function(){ stopAuto(); mode='bike'; go(0); });
+  $('asm-car').addEventListener('click',function(){ if(!bikeDone) return; stopAuto(); mode='car'; go(0); });
+  $('asm-short').addEventListener('click',function(){ document.getElementById('tabbtn-asm').click(); });
+  $('lang-btn').addEventListener('click',function(){ setTimeout(function(){ info(); $('asm-short').textContent=AT[LANG].short; },0); });
+  $('asm-short').textContent=AT[LANG].short;
+  function loop(now){ if($('sec-asm').classList.contains('on')) paint(now); requestAnimationFrame(loop); }
+  imgs.bike.onload=function(){ info(); }; 
+  info(); t0=performance.now(); requestAnimationFrame(loop);
+  window.Asm={ st:function(){return {m:mode,s:cur};}, set:function(m,i){ stopAuto(); mode=m; if(m==='car') bikeDone=true; var n=D().steps.length; cur=Math.max(0,Math.min(n-1,i)); t0=performance.now(); info(); }, go:function(i){ mode='bike'; go(i); }, car:function(i){ bikeDone=true; mode='car'; go(i); }, done:function(){ bikeDone=true; info(); } };
+})();
+</script>
+<script>
+/* ---------- Tap-to-hear: generated sounds (Web Audio synthesis, not recordings) ---------- */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext, ac=null, cur=null;
+  function noiseBuf(c,sec){ var b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*sec)),c.sampleRate), d=b.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
+  function env(c,dest,t,a,dur,peak){ var g=c.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); g.connect(dest); return g; }
+  function burst(c,dest,t,freq,q,dur,peak,type){ var s=c.createBufferSource(); s.buffer=noiseBuf(c,dur+0.05); var f=c.createBiquadFilter(); f.type=type||'bandpass'; f.frequency.value=freq; f.Q.value=q; s.connect(f); f.connect(env(c,dest,t,0.002,dur,peak)); s.start(t); s.stop(t+dur+0.05); }
+  function tone(c,dest,t,type,f0,f1,dur,peak){ var o=c.createOscillator(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.linearRampToValueAtTime(f1,t+dur); o.connect(env(c,dest,t,0.01,dur,peak)); o.start(t); o.stop(t+dur+0.05); }
+  var SYN={
+    engine:function(c,d,t,dur){ var rate=14; for(var i=0;i<dur*rate;i++){ var tt=t+i/rate, k=1+0.5*Math.min(1,i/(dur*rate*0.5)); tone(c,d,tt,'sawtooth',70*k,50*k,0.07,0.5); burst(c,d,tt,180*k,0.8,0.05,0.35,'lowpass'); } },
+    chain:function(c,d,t,dur){ for(var i=0;i<dur*34;i++){ var tt=t+i/34+Math.random()*0.004; burst(c,d,tt,3200+Math.random()*900,4,0.018,0.5); } tone(c,d,t,'triangle',1500,1450,dur,0.04); },
+    brake:function(c,d,t,dur){ var o=c.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(2500,t); o.frequency.linearRampToValueAtTime(2150,t+dur); var l=c.createOscillator(); l.frequency.value=7; var lg=c.createGain(); lg.gain.value=40; l.connect(lg); lg.connect(o.frequency); o.connect(env(c,d,t,0.08,dur,0.28)); o.start(t); l.start(t); o.stop(t+dur+0.05); l.stop(t+dur+0.05); var s=c.createBufferSource(); s.buffer=noiseBuf(c,dur+0.1); var f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=4500; s.connect(f); f.connect(env(c,d,t,0.1,dur,0.12)); s.start(t); s.stop(t+dur+0.1); },
+    exhaust:function(c,d,t,dur){ for(var i=0;i<dur*9;i++){ var tt=t+i/9; tone(c,d,tt,'sawtooth',48,40,0.12,0.5); burst(c,d,tt,120,0.7,0.1,0.35,'lowpass'); if(Math.random()<0.25) burst(c,d,tt+0.05,900,1.5,0.03,0.6); } },
+    tyre:function(c,d,t,dur){ var s=c.createBufferSource(); s.buffer=noiseBuf(c,dur+0.1); var f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=420; f.Q.value=0.7; var g=c.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.5,t+0.15); g.gain.setValueAtTime(0.5,t+dur-0.3); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); var l=c.createOscillator(); l.frequency.value=9; var lg=c.createGain(); lg.gain.value=0.12; l.connect(lg); lg.connect(g.gain); s.connect(f); f.connect(g); g.connect(d); s.start(t); l.start(t); s.stop(t+dur+0.1); l.stop(t+dur+0.1); },
+    electric:function(c,d,t,dur){ burst(c,d,t,2500,3,0.03,0.7); burst(c,d,t+0.09,2000,3,0.03,0.6); tone(c,d,t+0.3,'sine',880,880,0.25,0.25); tone(c,d,t+0.6,'sine',1175,1175,0.25,0.25); },
+    clank:function(c,d,t,dur){ for(var i=0;i<3;i++){ var tt=t+i*0.22; tone(c,d,tt,'triangle',620-i*60,540-i*60,0.5,0.35); burst(c,d,tt,2400,3,0.02,0.5); } }
+  };
+  var NAME={engine:{te:'ఇంజిన్ శబ్దం',en:'Engine sound'},chain:{te:'చైన్ శబ్దం',en:'Chain sound'},brake:{te:'బ్రేక్ శబ్దం (కీచు)',en:'Brake squeal'},exhaust:{te:'ఎగ్జాస్ట్ శబ్దం',en:'Exhaust sound'},tyre:{te:'టైరు శబ్దం',en:'Tyre rolling sound'},electric:{te:'బ్యాటరీ/రిలే శబ్దం',en:'Battery / relay click'},clank:{te:'ఫ్రేమ్ శబ్దం',en:'Metal frame sound'}};
+  function play(kind,noteId){
+    var dur=(kind==='electric')?1.0:(kind==='clank'?0.9:1.8);
+    try{ if(!ac) ac=new AC(); if(ac.state==='suspended') ac.resume();
+      if(cur){ try{cur.disconnect();}catch(e){} }
+      var master=ac.createGain(); master.gain.value=0.9; master.connect(ac.destination); cur=master;
+      var cmp=ac.createDynamicsCompressor(); cmp.connect(master);
+      SYN[kind](ac,cmp,ac.currentTime+0.02,dur);
+      setTimeout(function(){ if(cur===master){ try{master.disconnect();}catch(e){} } },(dur+0.6)*1000);
+    }catch(e){}
+    var n=document.getElementById(noteId||'snd-note'); if(n) n.textContent='🔊 '+NAME[kind][LANG]+(LANG==='te'?' (కంప్యూటర్ సృష్టించిన ధ్వని — నిజమైన రికార్డింగ్ కాదు)':' (generated sound, not a real recording)');
+  }
+  window.Snd={play:play,kinds:Object.keys(SYN),syn:SYN};
+  // Live bike hit-testing
+  var cv=document.getElementById('livecv');
+  function inE(x,y,e){ var dx=(x-e[0])/e[2], dy=(y-e[1])/e[3]; return dx*dx+dy*dy<=1; }
+  if(cv) cv.addEventListener('pointerdown',function(ev){
+    var r=cv.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*472, y=(ev.clientY-r.top)/r.height*300, k='clank';
+    if(inE(x,y,[390,221,38,34])||inE(x,y,[89,215,28,28])) k='brake';
+    else if(inE(x,y,[255,190,52,48])) k='engine';
+    else if(x>110&&x<235&&y>205&&y<236) k='chain';
+    else if(inE(x,y,[140,198,46,34])) k='exhaust';
+    else if(inE(x,y,[90,213,64,64])||inE(x,y,[390,220,66,64])) k='tyre';
+    play(k,'snd-note');
+  });
+  var ve=document.getElementById('vecv'); if(ve) ve.addEventListener('pointerdown',function(){ play('engine','vec-note'); });
+  var rc=document.getElementById('cutcv'); if(rc) rc.addEventListener('pointerdown',function(){ play('engine','cut-note'); });
+  var ac2=document.getElementById('asmcv'); if(ac2) ac2.addEventListener('pointerdown',function(){
+    var nm=(document.getElementById('asm-name').textContent||''); var nn=document.getElementById('asm-num').textContent;
+    var ph=window.__asmPh||'clank'; play(ph==='engine'?'engine':ph==='tyre'?'tyre':ph==='chain'?'chain':ph==='brake'?'brake':ph==='battery'?'electric':'clank','asm-note'); });
+  var lb=document.getElementById('lang-btn'); if(lb) lb.addEventListener('click',function(){ setTimeout(function(){ var n=document.getElementById('snd-note'); if(n) n.textContent=''; },0); });
+  var hint=document.getElementById('live-caption');
+})();
+</script>
+<script>
+/* ---------- Back = one screen: history state per tab / Assemble step / open problem ---------- */
+(function(){
+  var restoring=false, last=null;
+  function cap(){ var t=document.querySelector('.tab.on'); var a=window.Asm?window.Asm.st():{m:'bike',s:0}; return {bl:1,t:t?t.getAttribute('data-tab'):'live',m:a.m,s:a.s,p:(typeof openProb!=='undefined'?openProb:-1)}; }
+  function key(o){ return o.t+'|'+o.m+'|'+o.s+'|'+o.p; }
+  window.__hp=function(kind){ if(restoring) return; var o=cap(), k=key(o); if(k===last) return; last=k;
+    try{ if(kind==='r') history.replaceState(o,''); else history.pushState(o,''); }catch(e){} };
+  try{ history.replaceState(cap(),''); last=key(cap()); }catch(e){}
+  window.addEventListener('popstate',function(ev){
+    var o=ev.state; if(!o||!o.bl) return; restoring=true;
+    try{
+      var b=document.querySelector('.tab[data-tab="'+o.t+'"]'); if(b) b.click();
+      if(window.Asm) window.Asm.set(o.m,o.s);
+      if(typeof openProb!=='undefined' && openProb!==o.p){ openProb=o.p; renderProblems(); }
+      last=key(o);
+    }catch(e){}
+    restoring=false;
+  });
+})();
+</script>
+<script>
+(function(){
+  var L=function(){return (typeof LANG!=='undefined'&&LANG==='en')?'en':'te';};
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone, dp=null;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  var T={te:{t:'యాప్ డౌన్‌లోడ్ / ఇన్‌స్టాల్',s:'హోమ్ స్క్రీన్‌పై బైక్ ల్యాబ్ యాప్',ios:'iPhone: Safari లో Share (⬆) నొక్కండి, తర్వాత "Add to Home Screen" నొక్కండి.',gen:'Chrome మెనూ (⋮) లో "Install app" లేదా "Add to Home screen" నొక్కండి.',done:'✓ యాప్ మోడ్‌లో తెరిచారు',cr:'తయారీ: D. శ్రీనివాస్'},
+   en:{t:'Download / Install app',s:'Bike Lab app on your home screen',ios:'iPhone: in Safari tap Share (⬆), then "Add to Home Screen".',gen:'In the Chrome menu (⋮) tap "Install app" or "Add to Home screen".',done:'✓ Opened in app mode',cr:'Created by D. Srinivas'}};
+  var box=document.createElement('div'); box.id='install-box';
+  var wrap=document.querySelector('.wrap'); if(!wrap) return; wrap.insertBefore(box,wrap.firstChild);
+  function paint(){ var x=T[L()];
+    if(standalone){ box.innerHTML='<div id="install-credit" style="font-size:13px">'+x.done+' · '+x.cr+'</div>'; return; }
+    box.innerHTML='<button id="install-btn" type="button" aria-label="'+x.t+'" title="'+x.t+'"><span class="ig">⇩</span><span class="it">'+x.t+'</span></button><div id="install-help" role="status"></div><div id="install-credit">'+x.cr+'</div>';
+    document.getElementById('install-btn').onclick=function(){ var hp=document.getElementById('install-help'), y=T[L()];
+      if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; }); return; }
+      hp.style.display='block'; hp.textContent=ios?y.ios:y.gen; }; }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; });
+  window.addEventListener('appinstalled',function(){ standalone=true; paint(); });
+  paint(); document.getElementById('lang-btn').addEventListener('click',function(){ setTimeout(paint,0); });
+  if('serviceWorker' in navigator) window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+})();
+</script>
+<script src="softclick.js"></script>
+<script src="engine3d.js"></script>
+<script src="real3d.js"></script>
+<script src="bike3d-data.js"></script>
+<script src="bike3d.js"></script>
+<script src="car3d-data.js"></script>
+<script src="car3d.js"></script>
+<script>if(window.top!==window.self){['install-btn','install-credit'].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display='none'})}</script><style>
+#install-btn{top:5px!important;bottom:auto!important;right:100px!important;width:52px!important;height:52px!important;flex-direction:column;gap:0!important;z-index:200!important}
+#install-btn .it{display:block!important;font-size:0!important;font-weight:900;letter-spacing:.3px;line-height:1.1;text-align:center;max-width:60px;white-space:normal}
+#install-btn .ig{font-size:24px!important}#install-btn .it:after{content:'APP INSTALL';font-size:9px;font-weight:900;display:block}
+#dual{display:flex;gap:10px;margin:6px 82px 12px 0}
+#dual a{flex:1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.duo-b,#dual a{--c1:#fbbf24;--c2:#f43f5e;position:relative;overflow:hidden;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:128px;padding:12px 6px;border:3px solid transparent;border-radius:22px;color:#fff;text-align:center;text-decoration:none;font-family:inherit;line-height:1.3;cursor:pointer;background:linear-gradient(160deg,#101a3dee,#05081cf2) padding-box,conic-gradient(from var(--a),var(--c1),var(--c2),#fff,var(--c1)) border-box;box-shadow:0 0 18px var(--c1),0 0 40px var(--c2),inset 0 0 22px #ffffff22,0 10px 0 #00000066;animation:heroSpin 4s linear infinite,heroTilt 4.5s ease-in-out infinite;transform-origin:50% 100%;text-shadow:0 2px 6px #000}
+.duo-l,#dual a.b{--c1:#22d3ee;--c2:#a855f7;animation-delay:0s,-2s}
+.duo-b .hi,#dual .hi{width:50px;height:50px;filter:drop-shadow(0 0 8px var(--c1));color:var(--c1);animation:heroPop 2.4s ease-in-out infinite}
+.duo-b b,#dual a b{font-size:17px;font-weight:900;letter-spacing:.8px;background:linear-gradient(90deg,#fff,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.duo-b small,#dual a small{display:block;font-size:12px;font-weight:700;color:#e8f4ff}
+.duo-b:after,#dual a:after{content:'';position:absolute;top:-60%;bottom:-60%;left:-70%;width:28%;background:linear-gradient(90deg,transparent,#ffffff77,transparent);transform:rotate(20deg);animation:installshine 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes heroSpin{to{--a:360deg}}@keyframes heroTilt{0%,100%{transform:perspective(500px) rotateX(5deg) rotateY(-5deg)}50%{transform:perspective(500px) rotateX(-3deg) rotateY(5deg) translateY(-3px)}}@keyframes heroPop{50%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){.duo-b,#dual a,.duo-b .hi,#dual .hi,.duo-b:after,#dual a:after{animation:none}}
+@keyframes installshine{50%,100%{left:130%}}</style>
+<script>(function(){ if(window.top!==window.self) return; function go(){ var w=document.querySelector('.wrap'); if(!w||document.getElementById('dual')) return; var d=document.createElement('div'); d.id='dual'; d.innerHTML='<a class="m" href="../"><svg class="hi" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="9"/><path d="M32 8v7M32 49v7M8 32h7M49 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5"/><circle cx="32" cy="32" r="19" stroke-dasharray="6 5"/></svg><b>MECHONIC PRO</b><small>కోర్సులు · Courses</small></a><a class="b" href="./"><svg class="hi" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="42" r="10"/><circle cx="50" cy="42" r="10"/><path d="M14 42l10-18h14l12 18M24 24l-4-6h-6M38 24l6-8h6M30 42l8-18"/></svg><b>BIKE &amp; CAR 3D LAB</b><small>మీరు ఇక్కడ ఉన్నారు</small></a><a class="bk" href="../#book" aria-label="MECHONIC PRO Book"><div class="bk3" aria-hidden="true"><div class="bkb"><div class="bkbk"></div><div class="pg p3"><em style="color:⚠ ముందు జాగ్రత్త">#b45309</em><p>వేడి ఇంజిన్, పెట్రోల్, బ్యాటరీ ఆసిడ్ ప్రమాదకరం. ఏ పని చేసే ముందు ఇంజిన్ ఆపండి.</p></div><div class="pg p2"><em style="color:కార్ · CAR">#0f766e</em><p>ఇంజిన్ నూనె రాపిడిని, వేడిని తగ్గిస్తుంది.</p><p>కూలింగ్ వ్యవస్థ ఇంజిన్ వేడిని నియంత్రిస్తుంది.</p></div><div class="pg p1"><em style="color:బైక్ · BIKE">#1d4fa8</em><p>ఇంజిన్ వ్యవస్థ: పెట్రోల్‌ను కాల్చి కదలిక శక్తిని తయారు చేస్తుంది.</p><p>ఎలక్ట్రికల్: బ్యాటరీ, స్పార్క్ ప్లగ్, కాయిల్.</p></div><div class="bkc"><b>SV MECHONIC <em>PRO</em></b><u>⚙</u><small>BIKE &amp; CAR<br>MECHANIC ACADEMY</small></div></div></div><small>MECHONIC PRO BOOK</small></a>'; w.insertBefore(d,w.firstChild); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); setTimeout(go,600); })();</script>
+</body>
+</html>
